@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""SyncTXT always-on engine.
+"""SyncTXT always-on engine (anomaly-triggered, true to the original).
 
 Runs on a schedule. Each run generates one random event generator trial
-(200 random bits) for every second that has passed since the last run,
-runs the statistics engine and the dynamic countdown over them, and when
-the countdown reaches zero, picks a message with a fresh drand beacon
-sample and pushes it to phones through ntfy.
+(200 random bits) for every second since the last run and watches the
+stream through three sliding windows (1 min, 10 min, 1 hour). When any
+window deviates from chance beyond the trigger threshold, a message is
+picked with a fresh drand beacon sample and pushed to phones via ntfy.
+There is no timer: if the stream stays random, nothing is sent, for days
+if need be. Smaller deviations are logged as notable but send nothing.
 
 Usage: engine.py <state.json in> <output dir>
 """
@@ -16,8 +18,6 @@ import secrets
 import sys
 import time
 import urllib.request
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json")))
@@ -25,13 +25,15 @@ LIBRARY = json.load(open(os.path.join(HERE, "messages.json")))
 
 BITS, MEAN, VAR = 200, 100, 50
 SD = math.sqrt(VAR)
-WIN = 60
-MAX_CATCHUP = 86400  # never generate more than a day of trials in one run
+WINDOWS = CFG["windows"]                 # seconds, e.g. [60, 600, 3600]
+HIST = max(WINDOWS)
+TRIGGER_Z = CFG["trigger_z"]             # message threshold
+NOTABLE_Z = CFG["notable_z"]             # logged only
+TRIGGER_COOLDOWN = CFG["trigger_cooldown_seconds"]
+NOTABLE_COOLDOWN = CFG["notable_cooldown_seconds"]
+MAX_CATCHUP = 86400
+STATE_VERSION = 2
 DRAND = "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest"
-
-
-def uniform():
-    return secrets.randbits(32) / 4294967296
 
 
 def trial():
@@ -46,79 +48,65 @@ def fmt_p(p):
     return f"{p:.1e}" if p < 0.001 else f"{p:.3f}"
 
 
-def fmt_dur(s):
-    s = max(0, int(round(s)))
-    h, m = divmod(s, 3600)
-    m, sec = divmod(m, 60)
-    return f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}"
+def wname(w):
+    return f"{w // 3600} hour" if w >= 3600 else (f"{w // 60} minute" if w >= 60 else f"{w} second")
 
 
-class Engine:
-    def __init__(self, st):
-        self.st = st
+def fresh_state(now):
+    return {
+        "version": STATE_VERSION, "started_at": now, "last_ts": now - 1,
+        "trials": 0, "cum": 0, "hist": [], "sums": {str(w): 0 for w in WINDOWS},
+        "recent": [], "last_trigger": 0, "last_notable": 0,
+        "walk": [[now, 0, 0.0]], "minute_peak": 0.0, "now_z": {},
+        "events": [], "messages": [], "runs": 0, "pending": [],
+    }
 
-    def event(self, ts, text, hot=True):
-        self.st["events"].insert(0, {"ts": ts, "text": text, "hot": hot})
-        del self.st["events"][80:]
 
-    def arm(self, ts):
-        lo, hi = CFG["min_seconds"], CFG["max_seconds"]
-        target = lo + uniform() * (hi - lo)
-        self.st["target"] = target
-        self.st["remaining"] = target
-        self.st["armed_at"] = ts
-        self.event(ts, f"Countdown armed at {fmt_dur(target)}", hot=False)
+def event(st, ts, text, kind):
+    st["events"].insert(0, {"ts": ts, "text": text, "kind": kind, "hot": kind != "info"})
+    del st["events"][100:]
 
-    def can_fire(self, key, gap):
-        cd = self.st["cooldown"]
-        if cd.get(key, -10**12) + gap > self.st["trials"]:
-            return False
-        cd[key] = self.st["trials"]
-        return True
 
-    def anomaly(self, ts, text, strength):
-        cut = 0.1 + 0.2 * uniform()
-        before = self.st["remaining"]
-        self.st["remaining"] = max(3.0, before * (1 - cut * strength))
-        moved = before - self.st["remaining"]
-        suffix = f", delivery pulled in {fmt_dur(moved)}" if moved >= 1 else ""
-        self.event(ts, text + suffix)
+def step(st, ts):
+    ones = trial()
+    dev = ones - MEAN
+    st["trials"] += 1
+    st["cum"] += dev
+    hist = st["hist"]
+    hist.append(dev)
+    sums = st["sums"]
+    n = len(hist)
+    best_z, best_w = 0.0, None
+    for w in WINDOWS:
+        k = str(w)
+        sums[k] += dev
+        if n > w:
+            sums[k] -= hist[n - 1 - w]
+        if n >= w:
+            z = sums[k] / math.sqrt(VAR * w)
+            if abs(z) > abs(best_z):
+                best_z, best_w = z, w
+    if n > HIST:
+        del hist[: n - HIST]
+    st["recent"].append(dev)
+    del st["recent"][:-90]
+    st["minute_peak"] = max(st["minute_peak"], abs(best_z))
 
-    def step(self, ts):
-        st = self.st
-        ones = trial()
-        dev = ones - MEAN
-        st["trials"] += 1
-        st["cum"] += dev
-        st["recent"].append(dev)
-        del st["recent"][:-90]
-        st["window"].append(dev)
-        del st["window"][:-WIN]
+    if best_w is not None and abs(best_z) >= NOTABLE_Z:
+        desc = f"{wname(best_w)} window z = {best_z:+.2f}, p = {fmt_p(p_two(best_z))}"
+        if abs(best_z) >= TRIGGER_Z and ts - st["last_trigger"] >= TRIGGER_COOLDOWN:
+            st["last_trigger"] = ts
+            st["last_notable"] = ts
+            event(st, ts, "Anomaly: " + desc, "trigger")
+            st["pending"].append({"due": ts, "z": round(best_z, 2), "window": best_w})
+        elif ts - st["last_notable"] >= NOTABLE_COOLDOWN and ts - st["last_trigger"] >= NOTABLE_COOLDOWN:
+            st["last_notable"] = ts
+            event(st, ts, "Notable: " + desc + " (below trigger)", "notable")
 
-        sign = (dev > 0) - (dev < 0)
-        if sign and sign == st["run_sign"]:
-            st["run_len"] += 1
-        else:
-            st["run_sign"], st["run_len"] = sign, (1 if sign else 0)
-
-        zt = dev / SD
-        if abs(zt) >= 3.29 and self.can_fire("trial", 60):
-            self.anomaly(ts, f"Single trial {ones}/200, z = {zt:.2f}, p = {fmt_p(p_two(zt))}", 0.6)
-        if len(st["window"]) == WIN:
-            wz = sum(st["window"]) / math.sqrt(VAR * WIN)
-            if abs(wz) >= 3.0 and self.can_fire("window", 120):
-                self.anomaly(ts, f"60 second window z = {wz:.2f}, p = {fmt_p(p_two(wz))}", 1.0)
-        if st["run_len"] == 12 and self.can_fire("run", 60):
-            side = "above" if st["run_sign"] > 0 else "below"
-            self.anomaly(ts, f"Run of 12 trials all {side} chance, p = {fmt_p(0.5 ** 11)}", 0.8)
-
-        # dynamic countdown: every trial nudges the delivery time
-        scale = (CFG["max_seconds"] - CFG["min_seconds"]) / 600
-        st["remaining"] = max(0.0, st["remaining"] - 1 - dev * 0.45 * scale)
-
-        if ts % 60 == 0:
-            st["walk"].append([ts, st["cum"]])
-            del st["walk"][:-1440]
+    if ts % 60 == 0:
+        st["walk"].append([ts, st["cum"], round(st["minute_peak"], 2)])
+        del st["walk"][:-1440]
+        st["minute_peak"] = 0.0
 
 
 def beacon():
@@ -144,14 +132,11 @@ def pick(hexstr, recent):
 
 
 def push(text):
-    if os.environ.get("NO_PUSH"): return False
     topic = CFG.get("ntfy_topic")
-    if not topic:
+    if not topic or os.environ.get("NO_PUSH"):
         return False
     req = urllib.request.Request(
-        f"https://ntfy.sh/{topic}",
-        data=text.encode("utf-8"),
-        method="POST",
+        f"https://ntfy.sh/{topic}", data=text.encode("utf-8"), method="POST",
         headers={"Title": "Synchronicity", "Tags": "sparkles", "Click": CFG["page"]},
     )
     try:
@@ -162,41 +147,19 @@ def push(text):
         return False
 
 
-def quiet(now):
-    tz = ZoneInfo(CFG.get("timezone", "UTC"))
-    h = datetime.fromtimestamp(now, tz).hour
-    a, b = CFG.get("quiet_start_hour"), CFG.get("quiet_end_hour")
-    if a is None or b is None:
-        return False
-    return (h >= a or h < b) if a > b else (a <= h < b)
-
-
-def deliver(eng, due_ts):
-    st = eng.st
+def deliver(st, trig):
     now = int(time.time())
     hexstr, source = beacon()
     recent = {m["text"] for m in st["messages"][:8]}
     text = pick(hexstr, recent)
-    z = st["cum"] / math.sqrt(VAR * st["trials"]) if st["trials"] else 0.0
-    hushed = quiet(now)
-    sent = False if hushed else push(text)
+    sent = push(text)
     st["messages"].insert(0, {
-        "ts": now, "due": due_ts, "text": text, "source": source,
-        "z": round(z, 2), "trials": st["trials"], "pushed": sent, "quiet": hushed,
+        "ts": now, "due": trig["due"], "text": text, "source": source,
+        "z": trig["z"], "window": trig["window"], "trials": st["trials"], "pushed": sent,
     })
-    del st["messages"][200:]
-    note = " (quiet hours, no alert)" if hushed else ("" if sent else " (push failed)")
-    eng.event(now, f"Message delivered, picked by {source}{note}", hot=False)
-    print("delivered:", text, "|", source, "| pushed" if sent else "| not pushed")
-
-
-def fresh_state(now):
-    return {
-        "version": 1, "started_at": now, "last_ts": now - 1, "trials": 0, "cum": 0,
-        "window": [], "recent": [], "run_sign": 0, "run_len": 0, "cooldown": {},
-        "remaining": 0.0, "target": 0.0, "armed_at": now,
-        "walk": [[now, 0]], "events": [], "messages": [], "runs": 0,
-    }
+    del st["messages"][300:]
+    event(st, now, f"Message sent, picked by {source}" + ("" if sent else " (push failed)"), "info")
+    print("delivered:", text, "|", source, "|", "pushed" if sent else "not pushed")
 
 
 def main():
@@ -204,42 +167,40 @@ def main():
     now = int(time.time())
     try:
         st = json.load(open(src))
-        if st.get("version") != 1:
+        if st.get("version") != STATE_VERSION:
             raise ValueError
     except Exception:
         st = fresh_state(now)
-
-    eng = Engine(st)
-    if not st["target"]:
-        eng.event(now, "Engine started. The stream is now always on.", hot=False)
-        eng.arm(now)
+        event(st, now, "Engine started. Messages now come only from anomalies in the stream.", "info")
 
     gap = now - st["last_ts"]
     if gap > MAX_CATCHUP:
-        eng.event(now, f"Engine was offline {fmt_dur(gap)}; resuming the stream", hot=False)
+        event(st, now, f"Engine was offline {gap // 3600} h; resuming the stream", "info")
         st["last_ts"] = now - MAX_CATCHUP
 
-    delivered = False
     for ts in range(st["last_ts"] + 1, now + 1):
-        eng.step(ts)
-        if st["remaining"] <= 0 and not delivered:
-            deliver(eng, ts)
-            eng.arm(now)
-            delivered = True
-    # A second delivery due in the same run waits at zero and goes out first thing next run.
+        step(st, ts)
+
+    for trig in st["pending"]:
+        deliver(st, trig)
+    st["pending"] = []
+
+    n = len(st["hist"])
+    st["now_z"] = {str(w): (round(st["sums"][str(w)] / math.sqrt(VAR * w), 2) if n >= w else None) for w in WINDOWS}
     st["events"].sort(key=lambda e: e["ts"], reverse=True)
     st["last_ts"] = now
     st["runs"] += 1
     st["last_run"] = now
-    st["next_eta"] = now + st["remaining"]
-    st["config"] = {"label": CFG["label"], "ntfy_topic": CFG.get("ntfy_topic"),
-                    "quiet": [CFG.get("quiet_start_hour"), CFG.get("quiet_end_hour")]}
+    st["config"] = {
+        "ntfy_topic": CFG.get("ntfy_topic"), "trigger_z": TRIGGER_Z, "notable_z": NOTABLE_Z,
+        "windows": WINDOWS, "expected_per_day": CFG.get("expected_per_day"),
+    }
 
     os.makedirs(os.path.join(out_dir, "synctext"), exist_ok=True)
     with open(os.path.join(out_dir, "synctext", "state.json"), "w") as f:
         json.dump(st, f, separators=(",", ":"))
     z = st["cum"] / math.sqrt(VAR * st["trials"]) if st["trials"] else 0
-    print(f"run {st['runs']}: +{gap} trials, total {st['trials']}, z {z:.2f}, next in {fmt_dur(st['remaining'])}")
+    print(f"run {st['runs']}: +{gap} trials, total {st['trials']}, all-time z {z:.2f}")
 
 
 if __name__ == "__main__":

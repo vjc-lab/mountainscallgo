@@ -84,6 +84,16 @@
   .how div::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:.7rem;display:grid;place-items:center;color:var(--phos)}
   .how b{color:var(--ink)}
   .fine{font-size:.78rem;color:var(--muted);margin-top:6px}
+  .meters{margin-top:12px;display:grid;gap:12px}
+  .meter .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+  .meter .row b{color:var(--ink);font-weight:500}
+  .track{position:relative;height:8px;background:#161c25;border-radius:4px;margin-top:5px;overflow:visible}
+  .track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--phos)}
+  .track i.notable{background:var(--amber)}
+  .track .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--rose)}
+  .track .tick.n{background:rgba(242,180,92,.6)}
+  .k-small{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  #clock{font-size:clamp(1.8rem,9vw,2.4rem)}
   footer{margin-top:28px;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
 </style>
 </head>
@@ -93,19 +103,19 @@
 
   <header>
     <h1>Sync<span>TXT</span></h1>
-    <p class="lede">A random event generator that never stops. A statistics engine watches it for improbable moments. Chance decides when a message arrives, and a fresh draw of chance decides what it says. It runs on its own, whether or not anyone is watching.</p>
+    <p class="lede">A random event generator that never stops. A statistics engine watches it for improbable moments. There is no timer. A message is sent only when the stream breaks from chance, and a fresh draw of chance decides what it says. It can go quiet for days. It runs on its own, whether or not anyone is watching.</p>
     <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting to the stream...</span></div>
   </header>
 
   <section id="current"></section>
 
   <section class="panel">
-    <div class="label">Next message <b id="freqLabel"></b></div>
-    <div class="count">
-      <div id="clock">--:--</div>
-      <div id="drift">Estimate only. The stream<br>keeps moving it.</div>
+    <div class="label">Trigger meter <b id="meterNote">as of the last run</b></div>
+    <div id="meters" class="meters"></div>
+    <div class="count" style="margin-top:14px">
+      <div><div class="k-small">Last message</div><div id="clock">--</div></div>
+      <div id="drift" style="text-align:left">By chance, about one<br>every 2 to 3 days.<br>Long silences are normal.</div>
     </div>
-    <div class="bar"><i id="bar"></i></div>
   </section>
 
   <section class="panel">
@@ -113,7 +123,7 @@
     <div class="how" style="margin-top:12px">
       <div>Install the free <b>ntfy</b> app (Android or iPhone).</div>
       <div>Tap <b>+</b>, subscribe to the topic below, and leave the server as ntfy.sh.</div>
-      <div>That is it. Messages arrive on their own. Quiet hours: <span id="quietLabel">10pm to 7am</span>, when messages are still drawn and logged here but no alert is sent.</div>
+      <div>That is it. Messages arrive whenever the stream triggers one, day or night.</div>
     </div>
     <div class="controls">
       <button class="primary" id="copyTopic">Copy topic</button>
@@ -135,7 +145,7 @@
   </section>
 
   <section class="panel">
-    <div class="label">Statistical engine <b id="engineState">Watching for improbable events</b></div>
+    <div class="label">Statistical engine <b id="engineState">Watching the stream</b></div>
     <ul class="engine-log" id="engineLog"><li class="quiet">Nothing yet.</li></ul>
   </section>
 
@@ -149,11 +159,11 @@
       <summary>How it works</summary>
       <div class="how">
         <div><b>A stream that never stops.</b> One trial per second, around the clock: 200 random bits, counting the ones. Pure chance averages 100. The graph tracks how far the running total wanders, inside a curve showing where 95% of chance walks stay.</div>
-        <div><b>Statistics engine.</b> It flags improbable moments: a single trial beyond 3.29 standard deviations, a 60 second window beyond 3, or 12 trials in a row on the same side of chance.</div>
-        <div><b>Dynamic random countdown.</b> A random delivery time is set, about 1 to 4 hours out. Every new trial pushes it earlier or later, and each improbable event pulls it in. Future randomness keeps changing when the message lands.</div>
-        <div><b>Independent message draw.</b> At delivery, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 70, independent of the stream that set the timing. Then it is pushed to every subscribed phone.</div>
+        <div><b>Statistics engine.</b> It watches three sliding windows at once: the last minute, the last 10 minutes and the last hour. Deviations past 3.29 sigma are logged as notable and send nothing.</div>
+        <div><b>The anomaly is the trigger.</b> When any window passes 4.2 sigma from chance, that moment fires a message. Nothing else does. Pure chance crosses that line roughly once every 2 to 3 days, so gaps of several days are normal. After a trigger the engine rests for an hour so one anomaly sends one message.</div>
+        <div><b>Independent message draw.</b> At the trigger, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 70, independent of the stream that triggered it. Then it is pushed to every subscribed phone.</div>
       </div>
-      <p class="fine">The engine runs on GitHub's servers every 5 minutes, generating every second of the stream that has passed since its last run, so alerts can land a few minutes after the moment the countdown hit zero. Randomness comes from the server's cryptographic generator, which draws on hardware entropy but is not a quantum device. The original SyncTXT ran on Psyleron's quantum REG hardware; a small always-on box with a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
+      <p class="fine">The engine runs on GitHub's servers every 5 minutes, generating every second of the stream that has passed since its last run, so alerts can land a few minutes after the moment of the anomaly. Each message records the exact second it was triggered. Randomness comes from the server's cryptographic generator, which draws on hardware entropy but is not a quantum device. The original SyncTXT ran on Psyleron's quantum REG hardware; a small always-on box with a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
     </details>
   </section>
 
@@ -182,7 +192,6 @@
     if (s < 86400) return Math.round(s/3600) + ' h ago';
     return Math.round(s/86400) + ' d ago';
   }
-  const hourLabel = h => { const ap = h >= 12 ? 'pm' : 'am'; const x = h % 12 || 12; return x + ap; };
 
   async function load(){
     try {
@@ -205,12 +214,9 @@
       ? `Engine last ran ${ago(lastRun)}. It may be paused.`
       : `Always on. Engine last ran ${ago(lastRun)}, ${S.runs.toLocaleString()} runs so far.`;
 
-    if (S.config){
-      $('freqLabel').textContent = S.config.label || '';
-      const t = S.config.ntfy_topic;
-      if (t){ $('topic').textContent = t; $('ntfyLink').href = 'https://ntfy.sh/' + t; }
-      if (S.config.quiet && S.config.quiet[0] != null) $('quietLabel').textContent = `${hourLabel(S.config.quiet[0])} to ${hourLabel(S.config.quiet[1])} Arizona time`;
-    }
+    const C = S.config || {};
+    if (C.ntfy_topic){ $('topic').textContent = C.ntfy_topic; $('ntfyLink').href = 'https://ntfy.sh/' + C.ntfy_topic; }
+    renderMeters(C);
 
     $('sTrials').textContent = S.trials.toLocaleString();
     $('sCum').textContent = (S.cum > 0 ? '+' : '') + S.cum.toLocaleString();
@@ -228,15 +234,15 @@
       ul.appendChild(li);
     });
     const lastHot = S.events.find(e => e.hot);
-    $('engineState').textContent = lastHot && Date.now()/1000 - lastHot.ts < 900 ? 'Improbable event in the last 15 min' : 'Watching for improbable events';
+    $('engineState').textContent = lastHot && Date.now()/1000 - lastHot.ts < 3600 ? (lastHot.kind === 'trigger' ? 'Anomaly in the last hour' : 'Notable deviation in the last hour') : 'Watching the stream';
 
     // messages
     const h = $('history'); h.innerHTML = '';
     $('histCount').textContent = S.messages.length;
-    if (!S.messages.length){ h.innerHTML = '<li class="empty-msg">No messages yet. The first one is on its way.</li>'; $('current').innerHTML = ''; }
+    if (!S.messages.length){ h.innerHTML = '<li class="empty-msg">No messages yet. The first one comes when the stream breaks from chance.</li>'; $('current').innerHTML = ''; }
     S.messages.slice(0, 40).forEach(m => {
       const li = document.createElement('li'); const d = new Date(m.ts*1000);
-      li.innerHTML = `<div class="h-text"></div><div class="h-meta">${fmtDay(d)} ${fmtTime(d)} &middot; ${m.source} &middot; z ${m.z}${m.quiet ? ' &middot; quiet hours' : ''}</div>`;
+      li.innerHTML = `<div class="h-text"></div><div class="h-meta">${fmtDay(d)} ${fmtTime(d)} &middot; ${m.source} &middot; ${wlabel(m.window)} z ${m.z}</div>`;
       li.querySelector('.h-text').textContent = m.text;
       h.appendChild(li);
     });
@@ -247,20 +253,32 @@
         <div class="msg${fresh ? ' fresh' : ''}">
           <div class="msg-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Synchronicity</strong><span>${ago(m.ts)}</span></div>
           <div class="msg-body"></div>
-          <div class="msg-meta">${fmtDay(d)} ${fmtTime(d)} &middot; ${m.source} &middot; stream z ${m.z} after ${m.trials.toLocaleString()} trials</div>
+          <div class="msg-meta">${fmtDay(d)} ${fmtTime(d)} &middot; ${m.source} &middot; ${wlabel(m.window)} window hit z ${m.z} at ${fmtTime(new Date(m.due*1000))}</div>
         </div>`;
       $('current').querySelector('.msg-body').textContent = m.text;
     }
     tickClock(); drawWalk(); drawStrip();
   }
 
+  const wlabel = w => !w ? '' : (w >= 3600 ? (w/3600) + ' h' : (w/60) + ' min');
+  function renderMeters(C){
+    const T = C.trigger_z || 4.2, N = C.notable_z || 3.29, wins = C.windows || [60,600,3600];
+    const max = T * 1.15, box = $('meters'); box.innerHTML = '';
+    wins.forEach(w => {
+      const z = S.now_z ? S.now_z[String(w)] : null;
+      const a = z == null ? 0 : Math.abs(z);
+      const d = document.createElement('div'); d.className = 'meter';
+      d.innerHTML = `<div class="row"><span>${wlabel(w)} window</span><b>${z == null ? 'filling' : 'z ' + (z > 0 ? '+' : '') + z.toFixed(2)}</b></div>
+        <div class="track"><i class="${a >= N ? 'notable' : ''}" style="width:${Math.min(100, a/max*100)}%"></i>
+        <span class="tick n" style="left:${N/max*100}%"></span><span class="tick" style="left:${T/max*100}%"></span></div>`;
+      box.appendChild(d);
+    });
+    $('meterNote').textContent = `trigger at ${T} sigma`;
+  }
   function tickClock(){
     if (!S) return;
-    const left = S.next_eta - Date.now()/1000;
-    $('clock').textContent = left > 0 ? fmtDur(left) : 'due';
-    if (left <= 0) $('drift').innerHTML = 'Countdown reached zero.<br>Arriving on the next run.';
-    const pct = S.target ? Math.max(0, Math.min(100, 100*(1 - Math.max(left,0)/S.target))) : 0;
-    $('bar').style.width = pct + '%';
+    const m = S.messages && S.messages[0];
+    $('clock').textContent = m ? ago(m.ts) : 'none yet';
   }
 
   function sizeCanvas(c){
@@ -302,7 +320,7 @@
     ctx.fillStyle = '#7fe0c9'; ctx.beginPath(); ctx.arc(X(lp[0]-t0), Y(lp[1]-c0), 3, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#4a5666'; ctx.font = '10px ui-monospace, Menlo, monospace';
     ctx.fillText('95% band', 4, 12);
-    ctx.fillStyle = 'rgba(242,180,92,.8)'; ctx.fillText('| message', w - 62, 12);
+    ctx.fillStyle = 'rgba(242,180,92,.8)'; ctx.fillText('| anomaly', w - 62, 12);
   }
   function drawStrip(){
     const {ctx, w, h} = sizeCanvas($('strip'));
