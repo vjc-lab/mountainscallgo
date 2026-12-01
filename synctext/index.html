@@ -95,6 +95,23 @@
   #clock{font-size:clamp(1.8rem,9vw,2.4rem)}
   .why p{color:#c3cbd4;font-family:var(--serif);font-size:1.05rem;line-height:1.6;margin-top:12px}
   .why p.fine{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+  .tabs{display:flex;gap:6px;margin-top:12px;background:#0e131a;border:1px solid var(--line);border-radius:12px;padding:4px}
+  .tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 10px;border-radius:9px;font-size:.86rem}
+  .tab.on{background:#1a222d;color:var(--ink)}
+  .pane-lede{color:#c3cbd4;font-size:.92rem;margin:14px 0 4px}
+  .mono-ink{font-family:var(--mono);color:var(--ink);word-break:break-all}
+  .field-label{display:block;font-size:.8rem;color:var(--muted);margin:14px 0 6px}
+  textarea,#restoreCode{width:100%;font:inherit;font-size:.92rem;background:#0e131a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+  textarea:focus,#restoreCode:focus{outline:none;border-color:rgba(127,224,201,.5)}
+  .seedcount{font-family:var(--mono);font-size:.68rem;color:var(--dim);text-align:right;margin-top:4px}
+  .seedcount.over{color:var(--rose)}
+  .radios{display:grid;gap:8px;margin-top:10px;font-size:.86rem;color:#c3cbd4}
+  .radios input{accent-color:var(--phos);margin-right:6px}
+  .restore{margin-top:14px}
+  .restore #restoreCode{margin-top:10px}
+  .mystats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .mystats .stat .v{font-size:.95rem}
+  button.link{background:none;border:0;padding:0;color:var(--phos);font-size:.74rem;text-decoration:underline}
   footer{margin-top:28px;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
 </style>
 </head>
@@ -119,17 +136,66 @@
   </section>
 
   <section class="panel">
-    <div class="label">Get the messages <b>push alerts</b></div>
-    <div class="how" style="margin-top:12px">
-      <div>Install the free <b>ntfy</b> app (Android or iPhone).</div>
-      <div>Tap <b>+</b>, subscribe to the topic below, and leave the server as ntfy.sh.</div>
-      <div>That is it. Messages arrive whenever the stream triggers one, day or night.</div>
+    <div class="label">Two ways to listen <b>free, via the ntfy app</b></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="commons" role="tab">Commons</button>
+      <button class="tab" data-tab="mine" role="tab">Your own stream</button>
     </div>
-    <div class="controls">
-      <button class="primary" id="copyTopic">Copy topic</button>
-      <a id="ntfyLink" href="#" target="_blank" rel="noopener"><button>Open in browser</button></a>
+
+    <div class="tabpane" id="pane-commons">
+      <p class="pane-lede">One shared generator. When it breaks from chance, everyone listening gets the same message in the same second. Strangers, one coincidence.</p>
+      <div class="how">
+        <div>Install the free <b>ntfy</b> app (Android or iPhone).</div>
+        <div>Tap <b>+</b>, subscribe to the topic below, and leave the server as ntfy.sh.</div>
+        <div>That is it. Messages arrive whenever the commons stream triggers one, day or night.</div>
+      </div>
+      <div class="controls">
+        <button class="primary" id="copyTopic">Copy topic</button>
+        <a id="ntfyLink" href="#" target="_blank" rel="noopener"><button>Open in browser</button></a>
+      </div>
+      <p class="hint">Topic: <span id="topic" class="mono-ink">...</span></p>
     </div>
-    <p class="hint">Topic: <span id="topic" style="font-family:var(--mono);color:var(--ink)">...</span></p>
+
+    <div class="tabpane" id="pane-mine" hidden>
+      <p class="pane-lede">Your own generator, as in the original. Your own anomalies, your own retired list. Nobody else receives your messages, and your lines are encrypted before they leave this page.</p>
+
+      <div id="mineJoin">
+        <label class="field-label" for="seeds">Seed it with your own lines (optional). One per line, up to 15.</label>
+        <textarea id="seeds" rows="5" placeholder="Call your grandmother.&#10;What is the mountain asking?&#10;Breathe before you answer."></textarea>
+        <div class="seedcount" id="seedCount">0 of 15 lines</div>
+        <div class="radios">
+          <label><input type="radio" name="mode" value="mix" checked> Mix my lines into the shared 365</label>
+          <label><input type="radio" name="mode" value="mine"> Only my lines first, then the shared library</label>
+        </div>
+        <div class="controls">
+          <button class="primary" id="joinBtn">Start my stream</button>
+        </div>
+        <details class="restore">
+          <summary>Already have a stream? Restore it</summary>
+          <input id="restoreCode" placeholder="Paste your recovery code" autocomplete="off">
+          <div class="controls"><button id="restoreBtn">Restore</button></div>
+        </details>
+      </div>
+
+      <div id="mineLive" hidden>
+        <div class="how">
+          <div>Install the free <b>ntfy</b> app and subscribe to <b>your</b> topic: <span id="myTopic" class="mono-ink"></span></div>
+          <div>A welcome message arrives within about 5 minutes. After that, your stream speaks only when it breaks from chance.</div>
+        </div>
+        <div class="controls">
+          <button class="primary" id="copyMyTopic">Copy my topic</button>
+          <a id="myNtfyLink" href="#" target="_blank" rel="noopener"><button>Open in browser</button></a>
+        </div>
+        <div id="myStats" class="mystats"></div>
+        <div id="myMeters" class="meters"></div>
+        <p class="hint">Recovery code, save it somewhere: <span id="recovery" class="mono-ink"></span> <button class="link" id="copyRecovery">copy</button></p>
+        <div class="controls">
+          <button id="editBtn">Edit my lines</button>
+          <button id="leaveBtn">Stop my stream</button>
+        </div>
+      </div>
+      <p class="hint" id="mineMsg"></p>
+    </div>
   </section>
 
   <section class="panel">
@@ -171,6 +237,7 @@
         <div><b>Statistics engine.</b> It watches three sliding windows at once: the last minute, the last 10 minutes and the last hour. Deviations past 3.29 sigma are logged as notable and send nothing.</div>
         <div><b>The anomaly is the trigger.</b> When any window passes 4.2 sigma from chance, that moment fires a message. Nothing else does. Pure chance crosses that line roughly once every 2 to 3 days, so gaps of several days are normal. After a trigger the engine rests for an hour so one anomaly sends one message.</div>
         <div><b>Independent message draw.</b> At the trigger, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 365 (single words, images, questions and plain invitations), independent of the stream that triggered it. Then it is pushed to every subscribed phone.</div>
+        <div><b>Commons or your own.</b> The commons is one generator shared by everyone. A personal stream is your own generator with its own anomalies and its own retired list, and you can seed it with lines you write. Your lines and your alert channel are encrypted in your browser before they are sent, and stored encrypted.</div>
         <div><b>Never twice.</b> Once a message is sent it is retired forever. A fresh line from a reserve bank, also chosen by the beacon, takes its place, so the pool stays at 365 until the reserve runs dry.</div>
       </div>
       <p class="fine">The engine runs on GitHub's servers every 5 minutes, generating every second of the stream that has passed since its last run, so alerts can land a few minutes after the moment of the anomaly. Each message records the exact second it was triggered. Randomness comes from the server's cryptographic generator, which draws on hardware entropy but is not a quantum device. The original SyncTXT ran on Psyleron's quantum REG hardware; a small always-on box with a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
@@ -180,6 +247,7 @@
   <footer>mountainscallgo.com/synctext</footer>
 </div>
 
+<script src="nacl-fast.min.js"></script>
 <script>
 (() => {
   'use strict';
@@ -345,6 +413,147 @@
       ctx.fillRect(x + bw*0.2, d >= 0 ? h/2 - hh : h/2, Math.max(1, bw*0.6), Math.max(1, hh));
     });
   }
+
+  // ---------- personal streams ----------
+  const PERSONAL_URL = 'https://raw.githubusercontent.com/vjc-lab/mountainscallgo/data/synctext/personal.json';
+  const LS = 'synctxt.mine';
+  let P = null;
+  const mine = {
+    get(){ try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e){ return null; } },
+    set(v){ try { v ? localStorage.setItem(LS, JSON.stringify(v)) : localStorage.removeItem(LS); } catch(e){} }
+  };
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2,'0')).join('');
+  const rand = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return a; };
+  const b64e = u8 => { let s = ''; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
+  const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const utf8 = s => new TextEncoder().encode(s);
+  const streamHash = id => hex(nacl.hash(utf8(id))).slice(0, 16);
+
+  function seal(obj){
+    const pub = b64d(S.config.public_key);
+    const eph = nacl.box.keyPair(), nonce = nacl.randomBytes(24);
+    const ct = nacl.box(utf8(JSON.stringify(obj)), nonce, pub, eph.secretKey);
+    const out = new Uint8Array(32 + 24 + ct.length);
+    out.set(eph.publicKey, 0); out.set(nonce, 32); out.set(ct, 56);
+    return b64e(out);
+  }
+  async function send(obj){
+    const r = await fetch('https://ntfy.sh/' + S.config.signup_topic, {method:'POST', body: seal(obj)});
+    if (!r.ok) throw new Error('ntfy ' + r.status);
+  }
+  function readSeeds(){
+    return $('seeds').value.split('\n').map(x => x.replace(/\s+/g,' ').trim()).filter(Boolean).map(x => x.slice(0,140));
+  }
+  function updateSeedCount(){
+    const n = readSeeds().length;
+    $('seedCount').textContent = `${n} of 15 lines`;
+    $('seedCount').classList.toggle('over', n > 15);
+  }
+  function say(t){ $('mineMsg').textContent = t || ''; }
+
+  async function join(){
+    if (!S || !S.config || !S.config.public_key) return say('Still connecting to the engine. Try again in a moment.');
+    const seeds = readSeeds();
+    if (seeds.length > 15) return say('Up to 15 lines, please.');
+    const mode = document.querySelector('input[name=mode]:checked').value;
+    const prev = mine.get();
+    const me = prev && prev.editing ? prev : {id: hex(rand(16)), topic: 'synctxt-' + hex(rand(8)), joined: Date.now()};
+    $('joinBtn').disabled = true; say('Encrypting and sending...');
+    try {
+      await send({v:1, op:'join', id: me.id, topic: me.topic, mode, seeds});
+      mine.set({id: me.id, topic: me.topic, joined: me.joined, mode, seeds});
+      say(prev && prev.editing ? 'Updated. Your new lines take effect on the next engine run.' : 'Sent. Your stream starts on the engine\'s next run, within about 5 minutes.');
+      renderMine();
+    } catch(e){
+      say('Could not reach ntfy. Check your connection and try again.');
+    } finally { $('joinBtn').disabled = false; }
+  }
+  async function leave(){
+    const me = mine.get(); if (!me) return;
+    if (!confirmLeave) { confirmLeave = true; $('leaveBtn').textContent = 'Tap again to stop it for good'; return; }
+    try { await send({v:1, op:'leave', id: me.id, topic: me.topic}); } catch(e){}
+    mine.set(null); confirmLeave = false; $('leaveBtn').textContent = 'Stop my stream';
+    say('Your stream will stop on the next engine run. You can unsubscribe in ntfy.');
+    renderMine();
+  }
+  let confirmLeave = false;
+
+  function renderMine(){
+    const me = mine.get();
+    const live = me && !me.editing;
+    $('mineJoin').hidden = !!live; $('mineLive').hidden = !live;
+    if (me && me.editing){
+      $('seeds').value = (me.seeds || []).join('\n');
+      const r = document.querySelector(`input[name=mode][value=${me.mode || 'mix'}]`); if (r) r.checked = true;
+      $('joinBtn').textContent = 'Save my lines'; updateSeedCount();
+    } else { $('joinBtn').textContent = 'Start my stream'; }
+    if (!live) return;
+    $('myTopic').textContent = me.topic;
+    $('myNtfyLink').href = 'https://ntfy.sh/' + me.topic;
+    $('recovery').textContent = me.id + ':' + me.topic;
+    const v = P && P.streams ? P.streams[streamHash(me.id)] : null;
+    if (!v){
+      $('myStats').innerHTML = '';
+      $('myMeters').innerHTML = '';
+      say(P && P.status === 'waiting for key' ? 'Queued. Personal streams start as soon as setup finishes.' : 'Waiting for the engine to start your stream (about 5 minutes).');
+      return;
+    }
+    say('');
+    const statsHtml = [
+      [v.trials.toLocaleString(), 'trials'],
+      [v.delivered, 'messages'],
+      [v.last_msg ? ago(v.last_msg) : 'none yet', 'last message'],
+      [v.own_total ? `${v.own_left} of ${v.own_total}` : 'none', 'your lines left'],
+      [v.pool, 'in your pool'],
+      [v.notables, 'notable, no trigger']
+    ].map(([a,b]) => `<div class="stat"><div class="v">${a}</div><div class="k">${b}</div></div>`).join('');
+    $('myStats').innerHTML = statsHtml;
+    const box = $('myMeters'); box.innerHTML = '';
+    const C = S && S.config || {}; const T = C.trigger_z || 4.2, N = C.notable_z || 3.29, max = T*1.15;
+    (C.windows || [60,600,3600]).forEach(w => {
+      const z = v.now_z ? v.now_z[String(w)] : null, a = z == null ? 0 : Math.abs(z);
+      const d = document.createElement('div'); d.className = 'meter';
+      d.innerHTML = `<div class="row"><span>your ${wlabel(w)} window</span><b>${z == null ? 'filling' : 'z ' + (z > 0 ? '+' : '') + z.toFixed(2)}</b></div>
+        <div class="track"><i class="${a >= N ? 'notable' : ''}" style="width:${Math.min(100, a/max*100)}%"></i>
+        <span class="tick n" style="left:${N/max*100}%"></span><span class="tick" style="left:${T/max*100}%"></span></div>`;
+      box.appendChild(d);
+    });
+  }
+  async function loadPersonal(){
+    try {
+      const r = await fetch(PERSONAL_URL + '?t=' + Math.floor(Date.now()/30000), {cache:'no-store'});
+      if (r.ok) P = await r.json();
+    } catch(e){}
+    renderMine();
+  }
+  function restore(){
+    const m = $('restoreCode').value.trim().match(/^([0-9a-f]{32}):(synctxt-[0-9a-f]{16})$/);
+    if (!m) return say('That code does not look right. It should be the long code with a colon in the middle.');
+    mine.set({id: m[1], topic: m[2], joined: Date.now(), mode: 'mix', seeds: []});
+    say('Restored. Your lines are kept on the engine, so editing here starts from blank.');
+    renderMine();
+  }
+  async function copy(text, btn, label){
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch(e){ btn.textContent = text; }
+    setTimeout(() => btn.textContent = label, 2000);
+  }
+
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+    $('pane-commons').hidden = t.dataset.tab !== 'commons';
+    $('pane-mine').hidden = t.dataset.tab !== 'mine';
+    try { localStorage.setItem('synctxt.tab', t.dataset.tab); } catch(e){}
+  });
+  try { const t = localStorage.getItem('synctxt.tab') || (mine.get() ? 'mine' : 'commons'); const b = document.querySelector(`.tab[data-tab=${t}]`); if (b) b.click(); } catch(e){}
+  $('seeds').addEventListener('input', updateSeedCount);
+  $('joinBtn').onclick = join;
+  $('leaveBtn').onclick = leave;
+  $('editBtn').onclick = () => { const me = mine.get(); if (!me) return; me.editing = true; mine.set(me); renderMine(); };
+  $('restoreBtn').onclick = restore;
+  $('copyMyTopic').onclick = () => { const me = mine.get(); me && copy(me.topic, $('copyMyTopic'), 'Copy my topic'); };
+  $('copyRecovery').onclick = () => { const me = mine.get(); me && copy(me.id + ':' + me.topic, $('copyRecovery'), 'copy'); };
+  setInterval(loadPersonal, 60000);
+  loadPersonal();
 
   $('copyTopic').onclick = async () => {
     const t = $('topic').textContent;

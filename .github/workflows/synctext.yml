@@ -15,20 +15,30 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install encryption library
+        run: python -m pip install --quiet pynacl==1.5.0
+
       - name: Load last state
         run: |
+          echo '{}' > /tmp/state.json
+          : > /tmp/users.enc
           if git fetch --depth=1 origin data 2>/dev/null; then
-            git show FETCH_HEAD:synctext/state.json > /tmp/state.json || echo '{}' > /tmp/state.json
-          else
-            echo '{}' > /tmp/state.json
+            git show FETCH_HEAD:synctext/state.json > /tmp/state.json 2>/dev/null || echo '{}' > /tmp/state.json
+            git show FETCH_HEAD:synctext/users.enc > /tmp/users.enc 2>/dev/null || : > /tmp/users.enc
           fi
 
-      - name: Run the stream since last run
-        run: python3 synctext/engine.py /tmp/state.json /tmp/out
+      - name: Run every stream since last run
+        env:
+          SYNCTEXT_PRIVATE_KEY: ${{ secrets.SYNCTEXT_PRIVATE_KEY }}
+        run: python synctext/engine.py /tmp/state.json /tmp/users.enc /tmp/out
 
       - name: Publish state to the data branch
         env:

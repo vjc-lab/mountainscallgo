@@ -1,23 +1,35 @@
 #!/usr/bin/env python3
 """SyncTXT always-on engine (anomaly-triggered, true to the original).
 
-Runs on a schedule. Each run generates one random event generator trial
-(200 random bits) for every second since the last run and watches the
-stream through three sliding windows (1 min, 10 min, 1 hour). When any
-window deviates from chance beyond the trigger threshold, a message is
-picked with a fresh drand beacon sample and pushed to phones via ntfy.
-There is no timer: if the stream stays random, nothing is sent, for days
-if need be. Smaller deviations are logged as notable but send nothing.
+Two modes run side by side:
 
-Usage: engine.py <state.json in> <output dir>
+* Commons: one shared random event generator. When it breaks from chance,
+  every subscriber to the commons topic gets the same message at once.
+* Personal: everyone who signs up gets their own generator, their own
+  anomaly triggers, their own retired list, and optionally their own lines.
+
+Each run generates one trial (200 random bits) per elapsed second for every
+stream and watches 1 min, 10 min and 1 hour sliding windows. A deviation past
+the trigger threshold sends a message, picked with a fresh drand beacon
+sample. Every message is sent once per stream, retired, and replaced from a
+reserve bank.
+
+Sign-ups arrive encrypted (NaCl box) on an ntfy topic. Personal data is kept
+encrypted on the data branch; only anonymous per-stream stats are public.
+
+Usage: engine.py <commons state in> <users.enc in> <output dir>
 """
+import base64
+import hashlib
 import json
 import math
 import os
+import re
 import secrets
 import sys
 import time
 import urllib.request
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json")))
@@ -25,18 +37,23 @@ LIBRARY = json.load(open(os.path.join(HERE, "messages.json")))
 RESERVE = json.load(open(os.path.join(HERE, "reserve.json")))
 
 BITS, MEAN, VAR = 200, 100, 50
-SD = math.sqrt(VAR)
-WINDOWS = CFG["windows"]                 # seconds, e.g. [60, 600, 3600]
+WINDOWS = CFG["windows"]
 HIST = max(WINDOWS)
-TRIGGER_Z = CFG["trigger_z"]             # message threshold
-NOTABLE_Z = CFG["notable_z"]             # logged only
+TRIGGER_Z = CFG["trigger_z"]
+NOTABLE_Z = CFG["notable_z"]
 TRIGGER_COOLDOWN = CFG["trigger_cooldown_seconds"]
 NOTABLE_COOLDOWN = CFG["notable_cooldown_seconds"]
 MAX_CATCHUP = 86400
+MAX_CATCHUP_PERSONAL = 6 * 3600
+MAX_USERS = CFG.get("max_users", 500)
+MAX_SEEDS, MAX_SEED_LEN = 15, 140
 STATE_VERSION = 2
 DRAND = "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest"
+TOPIC_RE = re.compile(r"^synctxt-[0-9a-f]{16}$")
+ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 
+# ---------------------------------------------------------------- helpers
 def trial():
     return int.from_bytes(os.urandom(BITS // 8), "big").bit_count()
 
@@ -53,25 +70,33 @@ def wname(w):
     return f"{w // 3600} hour" if w >= 3600 else (f"{w // 60} minute" if w >= 60 else f"{w} second")
 
 
-def fresh_state(now):
+def event(st, ts, text, kind, cap=100):
+    st["events"].insert(0, {"ts": ts, "text": text, "kind": kind, "hot": kind != "info"})
+    del st["events"][cap:]
+
+
+def new_stream(now):
     return {
-        "version": STATE_VERSION, "started_at": now, "last_ts": now - 1,
-        "trials": 0, "cum": 0, "hist": [], "sums": {str(w): 0 for w in WINDOWS},
-        "recent": [], "last_trigger": 0, "last_notable": 0,
-        "walk": [[now, 0, 0.0]], "minute_peak": 0.0, "now_z": {},
-        "events": [], "messages": [], "runs": 0, "pending": [],
-        "retired": [], "promoted": [],
+        "last_ts": now - 1, "trials": 0, "cum": 0, "hist": [],
+        "sums": {str(w): 0 for w in WINDOWS}, "last_trigger": 0, "last_notable": 0,
+        "pending": [], "retired": [], "promoted": [], "events": [],
     }
 
 
-def event(st, ts, text, kind):
-    st["events"].insert(0, {"ts": ts, "text": text, "kind": kind, "hot": kind != "info"})
-    del st["events"][100:]
+def fresh_commons(now):
+    st = new_stream(now)
+    st.update({
+        "version": STATE_VERSION, "started_at": now, "recent": [],
+        "walk": [[now, 0, 0.0]], "minute_peak": 0.0, "now_z": {},
+        "messages": [], "runs": 0,
+    })
+    return st
 
 
-def step(st, ts):
-    ones = trial()
-    dev = ones - MEAN
+# ---------------------------------------------------------------- the stream
+def step(st, ts, full):
+    """Advance one stream by one trial. full=True keeps chart data (commons)."""
+    dev = trial() - MEAN
     st["trials"] += 1
     st["cum"] += dev
     hist = st["hist"]
@@ -90,27 +115,87 @@ def step(st, ts):
                 best_z, best_w = z, w
     if n > HIST:
         del hist[: n - HIST]
-    st["recent"].append(dev)
-    del st["recent"][:-90]
-    st["minute_peak"] = max(st["minute_peak"], abs(best_z))
 
     if best_w is not None and abs(best_z) >= NOTABLE_Z:
         desc = f"{wname(best_w)} window z = {best_z:+.2f}, p = {fmt_p(p_two(best_z))}"
         if abs(best_z) >= TRIGGER_Z and ts - st["last_trigger"] >= TRIGGER_COOLDOWN:
             st["last_trigger"] = ts
             st["last_notable"] = ts
-            event(st, ts, "Anomaly: " + desc, "trigger")
+            event(st, ts, "Anomaly: " + desc, "trigger", 100 if full else 10)
             st["pending"].append({"due": ts, "z": round(best_z, 2), "window": best_w})
         elif ts - st["last_notable"] >= NOTABLE_COOLDOWN and ts - st["last_trigger"] >= NOTABLE_COOLDOWN:
             st["last_notable"] = ts
-            event(st, ts, "Notable: " + desc + " (below trigger)", "notable")
+            if full:
+                event(st, ts, "Notable: " + desc + " (below trigger)", "notable")
+            else:
+                st["notables"] = st.get("notables", 0) + 1
 
-    if ts % 60 == 0:
-        st["walk"].append([ts, st["cum"], round(st["minute_peak"], 2)])
-        del st["walk"][:-1440]
-        st["minute_peak"] = 0.0
+    if full:
+        st["recent"].append(dev)
+        del st["recent"][:-90]
+        st["minute_peak"] = max(st["minute_peak"], abs(best_z))
+        if ts % 60 == 0:
+            st["walk"].append([ts, st["cum"], round(st["minute_peak"], 2)])
+            del st["walk"][:-1440]
+            st["minute_peak"] = 0.0
 
 
+def run_stream(st, now, full, cap):
+    gap = now - st["last_ts"]
+    if gap > cap:
+        st["last_ts"] = now - cap
+    for ts in range(st["last_ts"] + 1, now + 1):
+        step(st, ts, full)
+    st["last_ts"] = now
+    n = len(st["hist"])
+    st["now_z"] = {str(w): (round(st["sums"][str(w)] / math.sqrt(VAR * w), 2) if n >= w else None) for w in WINDOWS}
+    return gap
+
+
+# ---------------------------------------------------------------- message pools
+def active_pool(st, seeds=(), mode="mix"):
+    retired = set(st["retired"])
+    if mode == "mine":
+        own = [s for s in seeds if s not in retired]
+        if own:
+            return own
+    seen, pool = set(), []
+    for m in list(seeds) + LIBRARY + st["promoted"]:
+        if m not in retired and m not in seen:
+            seen.add(m)
+            pool.append(m)
+    return pool
+
+
+def reserve_left(st, seeds=()):
+    used = set(st["retired"]) | set(st["promoted"]) | set(LIBRARY) | set(seeds)
+    return [r for r in RESERVE if r not in used]
+
+
+def choose(hexstr, offset, items):
+    limit = (4294967296 // len(items)) * len(items)
+    for i in range(offset, len(hexstr) - 7, 8):
+        n = int(hexstr[i:i + 8], 16)
+        if n < limit:
+            return items[n % len(items)], i + 8
+    return choose(secrets.token_hex(32), 0, items)[0], len(hexstr)
+
+
+def pick_and_replace(st, hexstr, seeds=(), mode="mix"):
+    pool = active_pool(st, seeds, mode)
+    if not pool:
+        return None, None
+    text, nxt = choose(hexstr, 0, pool)
+    st["retired"].append(text)
+    spare = reserve_left(st, seeds)
+    replacement = None
+    if spare:
+        replacement, _ = choose(hexstr, nxt, spare)
+        st["promoted"].append(replacement)
+    return text, replacement
+
+
+# ---------------------------------------------------------------- network
 def beacon():
     try:
         req = urllib.request.Request(DRAND, headers={"User-Agent": "synctxt-engine"})
@@ -121,125 +206,256 @@ def beacon():
         return secrets.token_hex(32), "local fallback"
 
 
-def active_pool(st):
-    retired = set(st["retired"])
-    seen, pool = set(), []
-    for m in LIBRARY + st["promoted"]:
-        if m not in retired and m not in seen:
-            seen.add(m)
-            pool.append(m)
-    return pool
-
-
-def reserve_left(st):
-    used = set(st["retired"]) | set(st["promoted"]) | set(LIBRARY)
-    return [r for r in RESERVE if r not in used]
-
-
-def choose(hexstr, offset, items):
-    """Unbiased pick from items using 32-bit chunks of beacon randomness."""
-    limit = (4294967296 // len(items)) * len(items)
-    for i in range(offset, len(hexstr) - 7, 8):
-        n = int(hexstr[i:i + 8], 16)
-        if n < limit:
-            return items[n % len(items)], i + 8
-    extra = secrets.token_hex(32)
-    return choose(extra, 0, items)[0], len(hexstr)
-
-
-def pick_and_replace(st, hexstr):
-    pool = active_pool(st)
-    if not pool:
-        return None, None
-    text, nxt = choose(hexstr, 0, pool)
-    st["retired"].append(text)
-    spare = reserve_left(st)
-    replacement = None
-    if spare:
-        replacement, _ = choose(hexstr, nxt, spare)
-        st["promoted"].append(replacement)
-    return text, replacement
-
-
-def push(text):
-    topic = CFG.get("ntfy_topic")
+def push(topic, text, title="Synchronicity"):
     if not topic or os.environ.get("NO_PUSH"):
         return False
     req = urllib.request.Request(
         f"https://ntfy.sh/{topic}", data=text.encode("utf-8"), method="POST",
-        headers={"Title": "Synchronicity", "Tags": "sparkles", "Click": CFG["page"]},
+        headers={"Title": title, "Tags": "sparkles", "Click": CFG["page"]},
     )
-    try:
-        with urllib.request.urlopen(req, timeout=10) as r:
-            return 200 <= r.status < 300
-    except Exception as e:
-        print("push failed:", e, file=sys.stderr)
-        return False
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                return 200 <= r.status < 300
+        except Exception as e:
+            print("push failed:", e, file=sys.stderr)
+            time.sleep(2)
+    return False
 
 
-def deliver(st, trig):
+# ---------------------------------------------------------------- commons
+def deliver_commons(st, trig):
     now = int(time.time())
     hexstr, source = beacon()
     text, replacement = pick_and_replace(st, hexstr)
     if text is None:
         event(st, now, "Anomaly detected, but every message has been used. Add more to continue.", "info")
         return
-    sent = push(text)
+    sent = push(CFG.get("ntfy_topic"), text)
     st["messages"].insert(0, {
         "ts": now, "due": trig["due"], "text": text, "source": source,
         "z": trig["z"], "window": trig["window"], "trials": st["trials"], "pushed": sent,
     })
     del st["messages"][300:]
     event(st, now, f"Message sent, picked by {source}" + ("" if sent else " (push failed)"), "info")
-    if replacement:
-        event(st, now, "That message is retired for good. A new one from the reserve took its place.", "info")
-    else:
-        event(st, now, "That message is retired for good. The reserve is empty, so the pool shrinks by one.", "info")
-    print("delivered:", text, "|", source, "|", "pushed" if sent else "not pushed")
+    event(st, now, "That message is retired for good. " + (
+        "A new one from the reserve took its place." if replacement else
+        "The reserve is empty, so the pool shrinks by one."), "info")
+    print("commons delivered:", text, "|", source)
 
 
+# ---------------------------------------------------------------- personal
+def load_key():
+    raw = os.environ.get("SYNCTEXT_PRIVATE_KEY", "").strip()
+    if not raw:
+        return None
+    from nacl.public import PrivateKey
+    return PrivateKey(base64.b64decode(raw))
+
+
+def store_box(priv):
+    from nacl.secret import SecretBox
+    return SecretBox(hashlib.sha256(b"synctext-store-v1" + bytes(priv)).digest())
+
+
+def load_users(path, priv):
+    try:
+        blob = base64.b64decode(open(path).read().strip())
+        data = json.loads(zlib.decompress(store_box(priv).decrypt(blob)))
+        for u in data["users"].values():
+            h = base64.b64decode(u.pop("hist_b64", ""))
+            u["hist"] = [b - 128 for b in h]
+        return data
+    except Exception as e:
+        if os.path.exists(path) and os.path.getsize(path) > 0:
+            print("could not read users store:", e, file=sys.stderr)
+            raise SystemExit("refusing to overwrite an unreadable users store")
+        return {"users": {}, "seen": []}
+
+
+def save_users(path, data, priv):
+    out = {"users": {}, "seen": data["seen"][-2000:]}
+    for uid, u in data["users"].items():
+        c = dict(u)
+        c["hist_b64"] = base64.b64encode(bytes(max(0, min(255, d + 128)) for d in c.pop("hist"))).decode()
+        out["users"][uid] = c
+    raw = zlib.compress(json.dumps(out, separators=(",", ":")).encode(), 9)
+    open(path, "w").write(base64.b64encode(store_box(priv).encrypt(raw)).decode())
+
+
+def clean_seeds(seeds):
+    out, seen = [], set()
+    for s in seeds if isinstance(seeds, list) else []:
+        if not isinstance(s, str):
+            continue
+        s = " ".join(s.split())[:MAX_SEED_LEN]
+        if s and s not in seen:
+            seen.add(s)
+            out.append(s)
+        if len(out) >= MAX_SEEDS:
+            break
+    return out
+
+
+def fetch_signups():
+    topic = CFG.get("signup_topic")
+    if not topic:
+        return []
+    try:
+        req = urllib.request.Request(f"https://ntfy.sh/{topic}/json?poll=1&since=all",
+                                     headers={"User-Agent": "synctxt-engine"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            lines = r.read().decode("utf-8", "replace").splitlines()
+    except Exception as e:
+        print("signup poll failed:", e, file=sys.stderr)
+        return []
+    out = []
+    for line in lines:
+        try:
+            m = json.loads(line)
+            if m.get("event") == "message":
+                out.append((m["id"], m.get("message", "")))
+        except Exception:
+            pass
+    return out
+
+
+def open_signup(priv, payload):
+    from nacl.public import Box, PublicKey
+    raw = base64.b64decode(payload.strip())
+    eph, nonce, ct = raw[:32], raw[32:56], raw[56:]
+    return json.loads(Box(priv, PublicKey(eph)).decrypt(ct, nonce))
+
+
+def process_signups(data, priv, now, commons, signups=None):
+    seen = set(data["seen"])
+    joined = left = 0
+    for mid, payload in (fetch_signups() if signups is None else signups):
+        if mid in seen:
+            continue
+        seen.add(mid)
+        data["seen"].append(mid)
+        try:
+            req = open_signup(priv, payload)
+        except Exception:
+            continue
+        uid, topic, op = req.get("id", ""), req.get("topic", ""), req.get("op")
+        if not ID_RE.match(uid) or not TOPIC_RE.match(topic):
+            continue
+        users = data["users"]
+        if op == "leave":
+            if uid in users and users[uid]["topic"] == topic:
+                del users[uid]
+                left += 1
+            continue
+        if op != "join":
+            continue
+        mode = "mine" if req.get("mode") == "mine" else "mix"
+        seeds = clean_seeds(req.get("seeds"))
+        if uid in users:
+            if users[uid]["topic"] != topic:
+                continue
+            users[uid]["seeds"], users[uid]["mode"] = seeds, mode
+            push(topic, f"Your lines are updated: {len(seeds)} of your own in the pool.", "SyncTXT")
+        else:
+            if len(users) >= MAX_USERS:
+                continue
+            u = new_stream(now)
+            u.update({"topic": topic, "mode": mode, "seeds": seeds, "joined": now,
+                      "delivered": 0, "last_msg": 0})
+            users[uid] = u
+            joined += 1
+            push(topic, "Your stream is live. It will speak only when it breaks from chance. "
+                        "That could be hours or days.", "SyncTXT")
+    if joined or left:
+        event(commons, now, f"Personal streams: {joined} joined, {left} left", "info")
+
+
+def deliver_personal(u):
+    hexstr, _ = beacon()
+    text, _ = pick_and_replace(u, hexstr, u["seeds"], u["mode"])
+    if text is None:
+        return None
+    if push(u["topic"], text):
+        u["delivered"] += 1
+        u["last_msg"] = int(time.time())
+    return text
+
+
+def public_view(u):
+    retired = set(u["retired"])
+    return {
+        "trials": u["trials"], "now_z": u.get("now_z", {}), "delivered": u["delivered"],
+        "last_msg": u["last_msg"], "joined": u["joined"], "mode": u["mode"],
+        "pool": len(active_pool(u, u["seeds"], "mix")),
+        "own_left": len([s for s in u["seeds"] if s not in retired]), "own_total": len(u["seeds"]),
+        "notables": u.get("notables", 0), "last_trigger": u["last_trigger"],
+    }
+
+
+def stream_hash(uid):
+    return hashlib.sha512(uid.encode()).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------- main
 def main():
-    src, out_dir = sys.argv[1], sys.argv[2]
+    src, users_src, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
     now = int(time.time())
     try:
         st = json.load(open(src))
         if st.get("version") != STATE_VERSION:
             raise ValueError
     except Exception:
-        st = fresh_state(now)
+        st = fresh_commons(now)
         event(st, now, "Engine started. Messages now come only from anomalies in the stream.", "info")
+    for k in ("retired", "promoted"):
+        st.setdefault(k, [])
 
-    st.setdefault("retired", [])
-    st.setdefault("promoted", [])
+    # commons
     gap = now - st["last_ts"]
     if gap > MAX_CATCHUP:
         event(st, now, f"Engine was offline {gap // 3600} h; resuming the stream", "info")
-        st["last_ts"] = now - MAX_CATCHUP
-
-    for ts in range(st["last_ts"] + 1, now + 1):
-        step(st, ts)
-
+    run_stream(st, now, True, MAX_CATCHUP)
     for trig in st["pending"]:
-        deliver(st, trig)
+        deliver_commons(st, trig)
     st["pending"] = []
 
-    n = len(st["hist"])
-    st["now_z"] = {str(w): (round(st["sums"][str(w)] / math.sqrt(VAR * w), 2) if n >= w else None) for w in WINDOWS}
+    # personal
+    os.makedirs(os.path.join(out_dir, "synctext"), exist_ok=True)
+    priv = load_key()
+    public = {"status": "waiting for key", "count": 0, "streams": {}}
+    if priv is not None:
+        data = load_users(users_src, priv)
+        process_signups(data, priv, now, st)
+        for u in data["users"].values():
+            run_stream(u, now, False, MAX_CATCHUP_PERSONAL)
+            for _ in u["pending"]:
+                deliver_personal(u)
+            u["pending"] = []
+        save_users(os.path.join(out_dir, "synctext", "users.enc"), data, priv)
+        public = {"status": "open", "count": len(data["users"]), "max": MAX_USERS,
+                  "streams": {stream_hash(uid): public_view(u) for uid, u in data["users"].items()}}
+    elif os.path.exists(users_src) and os.path.getsize(users_src) > 0:
+        # keep the encrypted store intact if the key is temporarily missing
+        open(os.path.join(out_dir, "synctext", "users.enc"), "w").write(open(users_src).read())
+    public["updated"] = now
+    with open(os.path.join(out_dir, "synctext", "personal.json"), "w") as f:
+        json.dump(public, f, separators=(",", ":"))
+
     st["events"].sort(key=lambda e: e["ts"], reverse=True)
-    st["last_ts"] = now
     st["runs"] += 1
     st["last_run"] = now
     st["config"] = {
-        "ntfy_topic": CFG.get("ntfy_topic"), "trigger_z": TRIGGER_Z, "notable_z": NOTABLE_Z,
+        "ntfy_topic": CFG.get("ntfy_topic"), "signup_topic": CFG.get("signup_topic"),
+        "public_key": CFG.get("public_key"), "trigger_z": TRIGGER_Z, "notable_z": NOTABLE_Z,
         "windows": WINDOWS, "expected_per_day": CFG.get("expected_per_day"),
     }
     st["pool"] = {"active": len(active_pool(st)), "retired": len(st["retired"]), "reserve": len(reserve_left(st))}
-
-    os.makedirs(os.path.join(out_dir, "synctext"), exist_ok=True)
+    st["personal"] = {"status": public["status"], "count": public["count"]}
     with open(os.path.join(out_dir, "synctext", "state.json"), "w") as f:
         json.dump(st, f, separators=(",", ":"))
     z = st["cum"] / math.sqrt(VAR * st["trials"]) if st["trials"] else 0
-    print(f"run {st['runs']}: +{gap} trials, total {st['trials']}, all-time z {z:.2f}")
+    print(f"run {st['runs']}: +{gap} trials, total {st['trials']}, all-time z {z:.2f}, personal {public['count']}")
 
 
 if __name__ == "__main__":
