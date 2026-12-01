@@ -1,6 +1,6 @@
 {
- "ntfy_topic": "synctxt-1544972dd6",
- "page": "https://mountainscallgo.com/synctext/",
+ "ntfy_topic": "unlikely-08f62d3e91",
+ "page": "https://mountainscallgo.com/unlikely/",
  "windows": [
   60,
   600,
@@ -11,7 +11,7 @@
  "trigger_cooldown_seconds": 3600,
  "notable_cooldown_seconds": 300,
  "expected_per_day": 0.5,
- "signup_topic": "synctxt-join-958f9bf6ae92",
+ "signup_topic": "unlikely-join-fad0aed44413",
  "public_key": "QdMd5TQCQI2VXu9z95tkODWnIOALgkDgE9PUZzUlxyU=",
  "max_users": 500
 }
