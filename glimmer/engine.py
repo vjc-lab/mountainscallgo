@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unlikely: always-on engine (anomaly-triggered).
+"""Glimmer: always-on engine (anomaly-triggered).
 
 Two modes run side by side:
 
@@ -57,7 +57,7 @@ MAX_USERS = CFG.get("max_users", 500)
 MAX_SEEDS, MAX_SEED_LEN = 15, 140
 STATE_VERSION = 2
 DRAND = "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest"
-TOPIC_RE = re.compile(r"^unlikely-[0-9a-f]{16}$")
+TOPIC_RE = re.compile(r"^(glimmer|unlikely)-[0-9a-f]{16}$")
 ID_RE = re.compile(r"^[0-9a-f]{32}$")
 
 
@@ -206,7 +206,7 @@ def pick_and_replace(st, hexstr, seeds=(), mode="mix"):
 # ---------------------------------------------------------------- network
 def beacon():
     try:
-        req = urllib.request.Request(DRAND, headers={"User-Agent": "unlikely-engine"})
+        req = urllib.request.Request(DRAND, headers={"User-Agent": "glimmer-engine"})
         with urllib.request.urlopen(req, timeout=8) as r:
             j = json.load(r)
         return j["randomness"], f"drand round {j['round']}"
@@ -254,7 +254,7 @@ def deliver_commons(st, trig):
 
 # ---------------------------------------------------------------- personal
 def load_key():
-    raw = (os.environ.get("UNLIKELY_PRIVATE_KEY") or os.environ.get("SYNCTEXT_PRIVATE_KEY") or "").strip()
+    raw = (os.environ.get("GLIMMER_PRIVATE_KEY") or os.environ.get("UNLIKELY_PRIVATE_KEY") or os.environ.get("SYNCTEXT_PRIVATE_KEY") or "").strip()
     if not raw:
         return None
     from nacl.public import PrivateKey
@@ -311,7 +311,7 @@ def fetch_signups():
         return []
     try:
         req = urllib.request.Request(f"https://ntfy.sh/{topic}/json?poll=1&since=all",
-                                     headers={"User-Agent": "unlikely-engine"})
+                                     headers={"User-Agent": "glimmer-engine"})
         with urllib.request.urlopen(req, timeout=15) as r:
             lines = r.read().decode("utf-8", "replace").splitlines()
     except Exception as e:
@@ -364,7 +364,7 @@ def process_signups(data, priv, now, commons, signups=None):
             if users[uid]["topic"] != topic:
                 continue
             users[uid]["seeds"], users[uid]["mode"] = seeds, mode
-            push(topic, f"Your lines are updated: {len(seeds)} of your own in the pool.", "Unlikely")
+            push(topic, f"Your lines are updated: {len(seeds)} of your own in the pool.", "Glimmer")
         else:
             if len(users) >= MAX_USERS:
                 continue
@@ -374,7 +374,7 @@ def process_signups(data, priv, now, commons, signups=None):
             users[uid] = u
             joined += 1
             push(topic, "Your stream is live. It will speak only when it breaks from chance. "
-                        "That could be hours or days.", "Unlikely")
+                        "That could be hours or days.", "Glimmer")
     if joined or left:
         event(commons, now, f"Personal streams: {joined} joined, {left} left", "info")
 
@@ -389,7 +389,7 @@ def ai_blend(seed, concept, form, avoid):
     if not key or os.environ.get("NO_AI"):
         return None
     system = (
-        "You write single messages for Unlikely, a service inspired by Carl Jung's idea of synchronicity. "
+        "You write single messages for Glimmer, a service inspired by Carl Jung's idea of synchronicity. "
         "A person receives one short line only at rare moments when a random stream breaks from chance. "
         "Write exactly ONE line of 1 to 14 words in the requested form. "
         "Let the theme of the person's line meet the given concept sideways, so the result feels personal and slightly strange. "
@@ -499,7 +499,7 @@ def main():
     st["pending"] = []
 
     # personal
-    os.makedirs(os.path.join(out_dir, "unlikely"), exist_ok=True)
+    os.makedirs(os.path.join(out_dir, "glimmer"), exist_ok=True)
     priv = load_key()
     public = {"status": "waiting for key", "count": 0, "streams": {}}
     if priv is not None:
@@ -510,14 +510,14 @@ def main():
             for _ in u["pending"]:
                 deliver_personal(u)
             u["pending"] = []
-        save_users(os.path.join(out_dir, "unlikely", "users.enc"), data, priv)
+        save_users(os.path.join(out_dir, "glimmer", "users.enc"), data, priv)
         public = {"status": "open", "count": len(data["users"]), "max": MAX_USERS,
                   "streams": {stream_hash(uid): public_view(u) for uid, u in data["users"].items()}}
     elif os.path.exists(users_src) and os.path.getsize(users_src) > 0:
         # keep the encrypted store intact if the key is temporarily missing
-        open(os.path.join(out_dir, "unlikely", "users.enc"), "w").write(open(users_src).read())
+        open(os.path.join(out_dir, "glimmer", "users.enc"), "w").write(open(users_src).read())
     public["updated"] = now
-    with open(os.path.join(out_dir, "unlikely", "personal.json"), "w") as f:
+    with open(os.path.join(out_dir, "glimmer", "personal.json"), "w") as f:
         json.dump(public, f, separators=(",", ":"))
 
     st["events"].sort(key=lambda e: e["ts"], reverse=True)
@@ -530,7 +530,7 @@ def main():
     }
     st["pool"] = {"active": len(active_pool(st)), "retired": len(st["retired"]), "reserve": len(reserve_left(st))}
     st["personal"] = {"status": public["status"], "count": public["count"]}
-    with open(os.path.join(out_dir, "unlikely", "state.json"), "w") as f:
+    with open(os.path.join(out_dir, "glimmer", "state.json"), "w") as f:
         json.dump(st, f, separators=(",", ":"))
     z = st["cum"] / math.sqrt(VAR * st["trials"]) if st["trials"] else 0
     print(f"run {st['runs']}: +{gap} trials, total {st['trials']}, all-time z {z:.2f}, personal {public['count']}")

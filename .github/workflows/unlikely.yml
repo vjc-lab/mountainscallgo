@@ -31,18 +31,21 @@ jobs:
           echo '{}' > /tmp/state.json
           : > /tmp/users.enc
           if git fetch --depth=1 origin data 2>/dev/null; then
-            git show FETCH_HEAD:unlikely/state.json > /tmp/state.json 2>/dev/null \
+            git show FETCH_HEAD:glimmer/state.json > /tmp/state.json 2>/dev/null \
+              || git show FETCH_HEAD:unlikely/state.json > /tmp/state.json 2>/dev/null \
               || git show FETCH_HEAD:synctext/state.json > /tmp/state.json 2>/dev/null \
               || echo '{}' > /tmp/state.json
-            git show FETCH_HEAD:unlikely/users.enc > /tmp/users.enc 2>/dev/null || : > /tmp/users.enc
+            git show FETCH_HEAD:glimmer/users.enc > /tmp/users.enc 2>/dev/null \
+              || git show FETCH_HEAD:unlikely/users.enc > /tmp/users.enc 2>/dev/null || : > /tmp/users.enc
           fi
 
       - name: Run every stream since last run
         env:
+          GLIMMER_PRIVATE_KEY: ${{ secrets.GLIMMER_PRIVATE_KEY }}
           UNLIKELY_PRIVATE_KEY: ${{ secrets.UNLIKELY_PRIVATE_KEY }}
           SYNCTEXT_PRIVATE_KEY: ${{ secrets.SYNCTEXT_PRIVATE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python unlikely/engine.py /tmp/state.json /tmp/users.enc /tmp/out
+        run: python glimmer/engine.py /tmp/state.json /tmp/users.enc /tmp/out
 
       - name: Publish state to the data branch
         env:
@@ -51,8 +54,8 @@ jobs:
         run: |
           cd /tmp/out
           git init -q -b data
-          git config user.name "unlikely-engine"
+          git config user.name "glimmer-engine"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "Unlikely state $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -qm "Glimmer state $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -fq "https://x-access-token:${TOKEN}@github.com/${REPO}.git" data
