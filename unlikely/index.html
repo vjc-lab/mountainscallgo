@@ -190,12 +190,12 @@
       <p class="pane-lede">Your own generator, as in the original. Your own anomalies, your own retired list. Nobody else receives your messages, and your lines are encrypted before they leave this page.</p>
 
       <div id="mineJoin">
-        <label class="field-label" for="seeds">Seed it with your own lines (optional). One per line, up to 15.</label>
+        <label class="field-label" for="seeds">Seed it with your own lines (optional). One per line, up to 15. They are never sent back word for word. When your stream breaks from chance, one of your lines is blended with a random concept into a new message.</label>
         <textarea id="seeds" rows="5" placeholder="Call your grandmother.&#10;What is the mountain asking?&#10;Breathe before you answer."></textarea>
         <div class="seedcount" id="seedCount">0 of 15 lines</div>
         <div class="radios">
-          <label><input type="radio" name="mode" value="mix" checked> Mix my lines into the shared 365</label>
-          <label><input type="radio" name="mode" value="mine"> Only my lines first, then the shared library</label>
+          <label><input type="radio" name="mode" value="mix" checked> Blend my seeds into about half my messages</label>
+          <label><input type="radio" name="mode" value="mine"> Blend my seeds into every message</label>
         </div>
         <div class="controls">
           <button class="primary" id="joinBtn">Start my stream</button>
@@ -285,7 +285,8 @@
     <div class="how">
       <div><b>A separate draw picks the words.</b> At the anomaly, a fresh number from the drand public randomness beacon (League of Entropy) picks one message from a library of 365. That draw is independent of the stream that triggered it.</div>
       <div><b>Never twice.</b> A sent message is retired forever. A new line from a reserve bank, also chosen by the beacon, takes its place.</div>
-      <div><b>Commons or your own.</b> The commons is one stream shared by everyone, so everyone gets the same word in the same second. A personal stream is your own generator with its own anomalies, its own retired list and, if you like, your own lines, encrypted on this page before they are sent.</div>
+      <div><b>Commons or your own.</b> The commons is one stream shared by everyone, so everyone gets the same word in the same second. A personal stream is your own generator with its own anomalies and its own retired list.</div>
+      <div><b>Seeds, not scripts.</b> On a personal stream you can add lines of your own. They are never sent back as written. At an anomaly the beacon picks one of your lines, a random concept (like threshold, river or ancestor) and a form (a word, an image, a question or an invitation), and Claude writes one fresh line from them. If that is unavailable, your words instead steer which library message comes up. Your lines are encrypted on this page and stored encrypted; when Claude writes a blend, the one line it uses is sent to Anthropic's API.</div>
     </div>
     <p class="fine">The engine runs on GitHub's servers every 5 minutes and generates every second that has passed since its last run, so an alert can land a few minutes after its anomaly. Each message records the exact second it was triggered. The randomness is cryptographic, not quantum; the 2009 service that inspired this used dedicated quantum hardware, and a USB quantum generator would be the high-fidelity upgrade.</p>
   </section>
@@ -549,8 +550,8 @@
       [v.trials.toLocaleString(), 'trials'],
       [v.delivered, 'messages'],
       [v.last_msg ? ago(v.last_msg) : 'none yet', 'last message'],
-      [v.own_total ? `${v.own_left} of ${v.own_total}` : 'none', 'your lines left'],
-      [v.pool, 'in your pool'],
+      [v.own_total || 'none', 'your seed lines'],
+      [((v.blends && (v.blends.ai || 0) + (v.blends.free || 0)) || 0), 'blended from seeds'],
       [v.notables, 'notable, no trigger']
     ].map(([a,b]) => `<div class="stat"><div class="v">${a}</div><div class="k">${b}</div></div>`).join('');
     $('myStats').innerHTML = statsHtml;

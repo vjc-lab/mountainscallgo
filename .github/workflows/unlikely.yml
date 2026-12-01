@@ -41,6 +41,7 @@ jobs:
         env:
           UNLIKELY_PRIVATE_KEY: ${{ secrets.UNLIKELY_PRIVATE_KEY }}
           SYNCTEXT_PRIVATE_KEY: ${{ secrets.SYNCTEXT_PRIVATE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python unlikely/engine.py /tmp/state.json /tmp/users.enc /tmp/out
 
       - name: Publish state to the data branch
