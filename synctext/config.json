@@ -1,0 +1,10 @@
+{
+ "min_seconds": 3600,
+ "max_seconds": 14400,
+ "label": "About every 1 to 4 hours",
+ "ntfy_topic": "synctxt-1544972dd6",
+ "page": "https://mountainscallgo.com/synctext/",
+ "timezone": "America/Phoenix",
+ "quiet_start_hour": 22,
+ "quiet_end_hour": 7
+}
