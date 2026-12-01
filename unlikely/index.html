@@ -93,6 +93,7 @@
   .track .tick.n{background:rgba(242,180,92,.6)}
   .k-small{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   #clock{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .why em{color:var(--ink);font-style:italic}
   .why p{color:#c3cbd4;font-family:var(--serif);font-size:1.05rem;line-height:1.6;margin-top:12px}
   .why p.fine{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
   .tabs{display:flex;gap:6px;margin-top:12px;background:#0e131a;border:1px solid var(--line);border-radius:12px;padding:4px}
@@ -133,9 +134,19 @@
 
   <header>
     <h1>Un<span>likely</span></h1>
-    <p class="lede">A random event generator that never stops. A statistics engine watches it for improbable moments. There is no timer. A message is sent only when the stream breaks from chance, and a fresh draw of chance decides what it says. It can go quiet for days. It runs on its own, whether or not anyone is watching.</p>
+    <p class="lede">A random stream that runs around the clock and stays silent until it breaks from chance. Built on Carl Jung's idea of synchronicity, and on an old question: can the subconscious lean on chance?</p>
     <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting to the stream...</span></div>
   </header>
+
+  <section class="panel why">
+    <div class="label">The idea <b>Jung and chance</b></div>
+    <p>Carl Jung noticed that some coincidences feel too meaningful to be chance. In his best-known case, a patient was describing a dream about a golden scarab when a scarab-like beetle tapped at his office window. He called these moments <em>synchronicity</em>: events connected by meaning rather than by cause.</p>
+    <p>Jung believed synchronicities cluster around times when something in the unconscious is stirring: a decision forming, a loss not yet felt, a turning point you have not admitted. In his view, what is moving inside you can briefly show up outside you, in the timing of ordinary events.</p>
+    <p>Decades later, Princeton's PEAR lab turned that into a testable question: can the mind, even below awareness, lean on truly random physical events? Researchers from that lab went on to build a 2009 text-message service around it. Give each person a random generator, watch it for moments it stops behaving like chance, and send a message exactly then.</p>
+    <p>Unlikely follows the same logic. Your subconscious cannot talk to a phone. But if it can nudge randomness at all, an anomaly in a random stream is the one place it could show up. So the stream stays silent until it breaks from chance, and the words that arrive matter less than the moment they land. When one comes, notice what you were thinking, feeling or about to do. That moment is the message.</p>
+    <p>There is a quieter reading too. Even if mind over matter is not real, this works as a mirror. A random prompt lands at a random moment and you supply the meaning, and Jung would say what you read into it shows what was already alive in you.</p>
+    <p class="fine">The strong claim remains unproven. PEAR's effects were small and contested, and a multi-lab replication in 2000 did not reproduce them. Unlikely is for exploring the experience, not proving the theory.</p>
+  </section>
 
   <section id="current"></section>
 
@@ -232,14 +243,6 @@
     <div class="label">Received <b id="histCount">0</b></div>
     <p class="hint" id="poolLine" style="margin-top:6px"></p>
     <ul class="history" id="history"></ul>
-  </section>
-
-  <section class="panel why">
-    <div class="label">Why it exists</div>
-    <p>Unlikely is an homage to a 2009 text-message service from Psyleron, a company founded by researchers from Princeton's PEAR lab. It was an attempt to turn Carl Jung's idea of synchronicity, meaningful coincidence, into something you could carry in your pocket and test against your own life. PEAR spent nearly three decades asking whether human intention could nudge truly random physical devices. The premise was that your subconscious might bend a random stream, so a system that only speaks when that stream breaks from chance gives your subconscious a voice. The point was never reminders or advice. The words mattered less than the moment they arrived.</p>
-    <p>That is why the anomaly is the trigger. A timer would mean a system deciding when to talk to you. With an anomaly trigger, the silence belongs to chance, and a message means something improbable just happened in the stream, possibly with you as the cause.</p>
-    <p>There is a quieter reading too. Even if mind over matter is not real, the device works as a mirror. A random prompt lands at a random moment, and you supply the meaning. Jung would say that act of meaning-making is itself worth paying attention to, because what you read into it shows you what was already alive in you.</p>
-    <p class="fine">The strong claim remains unproven. PEAR's effects were small and contested, and a multi-lab replication in 2000 did not reproduce them. Unlikely is for exploring the experience, not proving the theory.</p>
   </section>
 
   <section class="panel explain">
