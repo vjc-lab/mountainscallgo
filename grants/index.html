@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grant Trail</title>
+<meta name="description" content="A daily trail map of grant opportunities for Adelante Healthcare: federal, Arizona state, local and foundation funding, scored for fit.">
+<meta name="theme-color" content="#f4f1ea">
+<style>
+  :root{
+    --ink:#1d2421; --muted:#5f6b66; --dim:#8b948f; --bg:#f4f1ea; --paper:#fbf9f4; --line:#d9d3c7;
+    --accent:#2f5d50; --accent-soft:rgba(47,93,80,.1); --amber:#b8741a; --amber-soft:rgba(184,116,26,.12);
+    --rust:#a4442f; --rust-soft:rgba(164,68,47,.1);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--serif);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+  a{color:var(--accent)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  .back{display:inline-block;margin-top:26px;font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+
+  header{padding:22px 0 8px}
+  svg.trail{display:block;width:100%;height:72px;margin-bottom:18px}
+  h1{font-weight:normal;font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:-.01em;line-height:1.1}
+  .lede{color:var(--muted);font-style:italic;font-size:1.05rem;margin-top:8px;max-width:600px}
+  .scanned{font-family:var(--sans);font-size:.78rem;color:var(--dim);margin-top:12px}
+  .scanned.stale{color:var(--rust)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:24px 0 20px}
+  .stat{background:var(--paper);padding:14px 12px;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
+  .stat:hover,.stat.on{background:var(--accent-soft)}
+  .stat b{display:block;font-weight:normal;font-size:1.7rem;line-height:1.1}
+  .stat span{font-family:var(--sans);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;border-bottom:1px solid var(--line)}
+  .search{width:100%;font:inherit;font-size:1rem;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+  .search:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  select{font-family:var(--sans);font-size:.82rem;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);flex:1 1 140px;min-width:0}
+  .count{font-family:var(--sans);font-size:.78rem;color:var(--muted);margin-top:10px}
+  .count button{font:inherit;color:var(--accent);background:none;border:0;cursor:pointer;text-decoration:underline;margin-left:6px}
+
+  ol.list{list-style:none;padding:6px 0 40px}
+  .g{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:54px 1fr;gap:14px}
+  .fit{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-weight:600;font-size:1rem;position:relative}
+  .fit small{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .fit.hi{background:var(--accent);color:#fff}
+  .fit.mid{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(47,93,80,.35)}
+  .fit.lo{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+  .meta{font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .tag{padding:2px 7px;border-radius:3px;background:var(--paper);border:1px solid var(--line)}
+  .tag.new{background:var(--accent);border-color:var(--accent);color:#fff}
+  h3{font-weight:normal;font-size:1.15rem;line-height:1.3;margin:6px 0 4px}
+  h3 a{color:var(--ink);text-decoration:none}
+  h3 a:hover{color:var(--accent);text-decoration:underline}
+  .funder{font-style:italic;color:var(--muted);font-size:.95rem}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-family:var(--sans);font-size:.82rem}
+  .facts div span{color:var(--dim);margin-right:4px}
+  .due{font-weight:600}
+  .due.soon{color:var(--rust)}
+  .due.near{color:var(--amber)}
+  details{margin-top:8px}
+  summary{font-family:var(--sans);font-size:.78rem;color:var(--accent);cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";font-weight:600}
+  details[open] summary::before{content:"\2212  "}
+  .sum{margin-top:8px;font-size:.95rem;color:var(--ink)}
+  .kw{margin-top:6px;font-family:var(--sans);font-size:.75rem;color:var(--dim)}
+  .go{display:inline-block;margin-top:8px;font-family:var(--sans);font-size:.8rem}
+  .empty,.err{padding:40px 0;text-align:center;color:var(--muted);font-style:italic}
+
+  footer{font-family:var(--sans);font-size:.76rem;color:var(--dim);padding:10px 0 50px;border-top:1px solid var(--line)}
+  footer p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; Mountains Call, Go</a>
+  <header>
+    <svg class="trail" viewBox="0 0 820 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 72 L80 40 L140 56 L230 14 L310 50 L400 26 L480 60 L570 20 L660 52 L740 34 L820 48 L820 72 Z" fill="#2f5d50" opacity=".85"/>
+      <path d="M0 72 L110 56 L200 68 L300 46 L420 70 L520 50 L640 70 L820 58 L820 72 Z" fill="#1d2421" opacity=".9"/>
+      <path d="M10 64 C120 60 160 40 240 30 S380 44 460 36 S640 18 800 26" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity=".9"/>
+      <circle cx="800" cy="26" r="4" fill="#f4f1ea"/>
+    </svg>
+    <h1>Grant Trail</h1>
+    <p class="lede">Every funding opportunity worth a look for Adelante Healthcare, from Grants.gov to Arizona foundations, ranked by fit and refreshed each morning.</p>
+    <p class="scanned" id="scanned">Loading the trail&hellip;</p>
+  </header>
+
+  <div class="stats" id="stats">
+    <button class="stat" data-q="all"><b id="s-all">&ndash;</b><span>On the trail</span></button>
+    <button class="stat" data-q="open"><b id="s-open">&ndash;</b><span>Open now</span></button>
+    <button class="stat" data-q="soon"><b id="s-soon">&ndash;</b><span>Due in 30 days</span></button>
+    <button class="stat" data-q="new"><b id="s-new">&ndash;</b><span>New today</span></button>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="Search title, funder, keyword&hellip;" autocomplete="off">
+    <div class="row">
+      <select id="f-area" aria-label="Focus area"><option value="">All focus areas</option></select>
+      <select id="f-src" aria-label="Source"><option value="">All sources</option></select>
+      <select id="f-status" aria-label="Status"><option value="">Any status</option></select>
+      <select id="f-fit" aria-label="Minimum fit">
+        <option value="0">Any fit</option><option value="50">Fit 50+</option><option value="60">Fit 60+</option><option value="70">Fit 70+</option>
+      </select>
+      <select id="sort" aria-label="Sort">
+        <option value="fit">Best fit first</option><option value="due">Soonest deadline</option><option value="money">Largest award</option><option value="new">Newest first</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <ol class="list" id="list"></ol>
+
+  <footer>
+    <p>Federal rows come from the public Grants.gov API (posted and forecasted, open to 501(c)(3) nonprofits) and are scored by keyword fit. Arizona state, local, health plan and foundation rows are checked against each funder's own site, with fit scored by hand.</p>
+    <p>Always confirm deadlines and eligibility on the funder's page before you plan around them.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var rows = [], quick = "all";
+  var DAY = 86400000;
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function safeUrl(u){ return /^https:\/\//i.test(u || "") ? u : null; }
+  function parseISO(s){ if(!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function daysLeft(r){ var d = parseISO(r.close_date); return d ? Math.round((d - today)/DAY) : null; }
+  function fmtDate(s){ var d = parseISO(s); return d ? d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : ""; }
+  function money(n){
+    if(!n) return null;
+    if(n >= 1e6) return "$" + (n/1e6).toFixed(n % 1e6 ? 1 : 0).replace(/\.0$/,"") + "M";
+    if(n >= 1e3) return "$" + Math.round(n/1e3) + "K";
+    return "$" + n;
+  }
+  function isOpen(r){ return r.status === "Open" || r.status === "Rolling"; }
+
+  function fill(sel, values){
+    values.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+  }
+
+  function render(){
+    var q = $("q").value.trim().toLowerCase();
+    var area = $("f-area").value, src = $("f-src").value, st = $("f-status").value;
+    var minFit = +$("f-fit").value, sort = $("sort").value;
+
+    var out = rows.filter(function(r){
+      if(area && r.focus_area !== area) return false;
+      if(src && r.source_type !== src) return false;
+      if(st && r.status !== st) return false;
+      if(r.fit_score < minFit) return false;
+      if(quick === "open" && !isOpen(r)) return false;
+      if(quick === "soon" && !(r._d != null && r._d <= 30)) return false;
+      if(quick === "new" && !r.is_new) return false;
+      if(q){
+        var hay = [r.title, r.funder, r.keywords, r.number, r.summary, r.focus_area].join(" ").toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+
+    var big = 1e9;
+    out.sort(function(a,b){
+      if(sort === "due") return (a._d == null ? big : a._d) - (b._d == null ? big : b._d) || b.fit_score - a.fit_score;
+      if(sort === "money") return (b.award_ceiling || 0) - (a.award_ceiling || 0) || b.fit_score - a.fit_score;
+      if(sort === "new") return (b.first_seen || "").localeCompare(a.first_seen || "") || b.fit_score - a.fit_score;
+      return b.fit_score - a.fit_score || (a._d == null ? big : a._d) - (b._d == null ? big : b._d);
+    });
+
+    var filtered = out.length !== rows.length;
+    $("count").innerHTML = out.length + " of " + rows.length + " opportunities" + (filtered ? '<button id="reset">Clear filters</button>' : "");
+    if(filtered) $("reset").onclick = reset;
+
+    if(!out.length){ $("list").innerHTML = '<li class="empty">Nothing on this stretch of trail. Try loosening a filter.</li>'; return; }
+
+    $("list").innerHTML = out.map(function(r){
+      var cls = r.fit_score >= 70 ? "hi" : r.fit_score >= 50 ? "mid" : "lo";
+      var url = safeUrl(r.url);
+      var title = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' : esc(r.title);
+      var due;
+      if(r._d != null){
+        var dc = r._d <= 14 ? "soon" : r._d <= 30 ? "near" : "";
+        due = '<div><span>Due</span><span class="due ' + dc + '">' + esc(fmtDate(r.close_date)) + '</span> <span>(' + (r._d === 0 ? "today" : r._d + (r._d === 1 ? " day" : " days")) + ')</span></div>';
+      } else {
+        due = '<div><span>Due</span>' + (r.status === "Rolling" ? "Rolling" : "No date yet") + '</div>';
+      }
+      var award = money(r.award_ceiling), total = money(r.total_funding);
+      return '<li class="g">' +
+        '<div class="fit ' + cls + '" title="Fit score for Adelante">' + esc(r.fit_score) + '<small>fit</small></div>' +
+        '<div>' +
+          '<div class="meta">' + (r.is_new ? '<span class="tag new">New</span>' : '') +
+            '<span class="tag">' + esc(r.status) + '</span><span>' + esc(r.source_type) + '</span><span>' + esc(r.focus_area) + '</span></div>' +
+          '<h3>' + title + '</h3>' +
+          '<div class="funder">' + esc(r.funder) + (r.number ? ' &middot; ' + esc(r.number) : '') + '</div>' +
+          '<div class="facts">' + due +
+            (award ? '<div><span>Up to</span>' + award + '</div>' : '') +
+            (total ? '<div><span>Program total</span>' + total + '</div>' : '') +
+          '</div>' +
+          (r.summary ? '<details><summary>Details</summary><p class="sum">' + esc(r.summary) + '</p>' +
+            (r.keywords ? '<p class="kw">Matched: ' + esc(r.keywords) + '</p>' : '') +
+            (r.verified ? '<p class="kw">Checked ' + esc(fmtDate(r.verified)) + '</p>' : '') +
+            (url ? '<a class="go" href="' + esc(url) + '" target="_blank" rel="noopener">Open the funder\'s page &rarr;</a>' : '') +
+          '</details>' : '') +
+        '</div></li>';
+    }).join("");
+  }
+
+  function reset(){
+    $("q").value = ""; ["f-area","f-src","f-status"].forEach(function(id){ $(id).value = ""; });
+    $("f-fit").value = "0"; setQuick("all");
+  }
+  function setQuick(k){
+    quick = k;
+    Array.prototype.forEach.call(document.querySelectorAll(".stat"), function(b){ b.classList.toggle("on", b.dataset.q === k && k !== "all"); });
+    if(k === "soon") $("sort").value = "due";
+    render();
+  }
+
+  fetch("grants.json", {cache: "no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    rows = (d.rows || []).map(function(r){ r._d = daysLeft(r); return r; }).filter(function(r){ return r._d == null || r._d >= 0; });
+
+    var scan = (d.meta || []).filter(function(m){ return m.label === "Scanned"; })[0];
+    if(scan){
+      var when = new Date(scan.value.replace(" UTC","Z").replace(" ","T"));
+      var hrs = (Date.now() - when) / 3600000;
+      var el = $("scanned");
+      el.textContent = "Last scanned " + when.toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Phoenix"}) + " Arizona time";
+      if(hrs > 48){ el.textContent += ". This scan is more than two days old."; el.classList.add("stale"); }
+    } else { $("scanned").textContent = ""; }
+
+    $("s-all").textContent = rows.length;
+    $("s-open").textContent = rows.filter(isOpen).length;
+    $("s-soon").textContent = rows.filter(function(r){ return r._d != null && r._d <= 30; }).length;
+    $("s-new").textContent = rows.filter(function(r){ return r.is_new; }).length;
+
+    function uniq(k){ return rows.map(function(r){ return r[k]; }).filter(function(v,i,a){ return v && a.indexOf(v) === i; }).sort(); }
+    fill($("f-area"), uniq("focus_area"));
+    fill($("f-src"), uniq("source_type"));
+    fill($("f-status"), uniq("status"));
+    render();
+  }).catch(function(){
+    $("scanned").textContent = "";
+    $("list").innerHTML = '<li class="err">The trail data did not load. Try again in a minute.</li>';
+  });
+
+  ["q","f-area","f-src","f-status","f-fit","sort"].forEach(function(id){ $(id).addEventListener("input", render); });
+  Array.prototype.forEach.call(document.querySelectorAll(".stat"), function(b){
+    b.addEventListener("click", function(){ setQuick(quick === b.dataset.q ? "all" : b.dataset.q); });
+  });
+})();
+</script>
+</body>
+</html>
