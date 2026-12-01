@@ -94,6 +94,8 @@
   .track .tick.n{background:rgba(242,180,92,.6)}
   .k-small{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
   #clock{font-size:clamp(1.8rem,9vw,2.4rem)}
+  .why p{color:#c3cbd4;font-family:var(--serif);font-size:1.05rem;line-height:1.6;margin-top:12px}
+  .why p.fine{font-family:var(--sans);font-size:.78rem;color:var(--muted)}
   footer{margin-top:28px;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
 </style>
 </head>
@@ -154,6 +156,14 @@
     <ul class="history" id="history"></ul>
   </section>
 
+  <section class="panel why">
+    <div class="label">Why it exists</div>
+    <p>SyncTXT was an attempt to turn Carl Jung's idea of synchronicity, meaningful coincidence, into something you could carry in your pocket and test against your own life. It grew out of Princeton's PEAR lab, where researchers spent nearly three decades asking whether human intention could nudge truly random physical devices. The premise was that your subconscious might bend a random stream, so a system that only speaks when that stream breaks from chance gives your subconscious a voice. The point was never reminders or advice. The words mattered less than the moment they arrived.</p>
+    <p>That is why the anomaly is the trigger. A timer would mean a system deciding when to talk to you. With an anomaly trigger, the silence belongs to chance, and a message means something improbable just happened in the stream, possibly with you as the cause.</p>
+    <p>There is a quieter reading too. Even if mind over matter is not real, the device works as a mirror. A random prompt lands at a random moment, and you supply the meaning. Jung would say that act of meaning-making is itself worth paying attention to, because what you read into it shows you what was already alive in you.</p>
+    <p class="fine">The strong claim remains unproven. PEAR's effects were small and contested, and a multi-lab replication in 2000 did not reproduce them. This rebuild is for exploring the experience, not proving the theory.</p>
+  </section>
+
   <section class="panel">
     <details>
       <summary>How it works</summary>
@@ -161,7 +171,7 @@
         <div><b>A stream that never stops.</b> One trial per second, around the clock: 200 random bits, counting the ones. Pure chance averages 100. The graph tracks how far the running total wanders, inside a curve showing where 95% of chance walks stay.</div>
         <div><b>Statistics engine.</b> It watches three sliding windows at once: the last minute, the last 10 minutes and the last hour. Deviations past 3.29 sigma are logged as notable and send nothing.</div>
         <div><b>The anomaly is the trigger.</b> When any window passes 4.2 sigma from chance, that moment fires a message. Nothing else does. Pure chance crosses that line roughly once every 2 to 3 days, so gaps of several days are normal. After a trigger the engine rests for an hour so one anomaly sends one message.</div>
-        <div><b>Independent message draw.</b> At the trigger, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 70, independent of the stream that triggered it. Then it is pushed to every subscribed phone.</div>
+        <div><b>Independent message draw.</b> At the trigger, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 365 (single words, images, questions and plain invitations), independent of the stream that triggered it. Then it is pushed to every subscribed phone.</div>
       </div>
       <p class="fine">The engine runs on GitHub's servers every 5 minutes, generating every second of the stream that has passed since its last run, so alerts can land a few minutes after the moment of the anomaly. Each message records the exact second it was triggered. Randomness comes from the server's cryptographic generator, which draws on hardware entropy but is not a quantum device. The original SyncTXT ran on Psyleron's quantum REG hardware; a small always-on box with a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
     </details>
