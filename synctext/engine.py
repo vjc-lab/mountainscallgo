@@ -22,6 +22,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json")))
 LIBRARY = json.load(open(os.path.join(HERE, "messages.json")))
+RESERVE = json.load(open(os.path.join(HERE, "reserve.json")))
 
 BITS, MEAN, VAR = 200, 100, 50
 SD = math.sqrt(VAR)
@@ -59,6 +60,7 @@ def fresh_state(now):
         "recent": [], "last_trigger": 0, "last_notable": 0,
         "walk": [[now, 0, 0.0]], "minute_peak": 0.0, "now_z": {},
         "events": [], "messages": [], "runs": 0, "pending": [],
+        "retired": [], "promoted": [],
     }
 
 
@@ -119,16 +121,44 @@ def beacon():
         return secrets.token_hex(32), "local fallback"
 
 
-def pick(hexstr, recent):
-    limit = (4294967296 // len(LIBRARY)) * len(LIBRARY)
-    for i in range(0, len(hexstr) - 7, 8):
+def active_pool(st):
+    retired = set(st["retired"])
+    seen, pool = set(), []
+    for m in LIBRARY + st["promoted"]:
+        if m not in retired and m not in seen:
+            seen.add(m)
+            pool.append(m)
+    return pool
+
+
+def reserve_left(st):
+    used = set(st["retired"]) | set(st["promoted"]) | set(LIBRARY)
+    return [r for r in RESERVE if r not in used]
+
+
+def choose(hexstr, offset, items):
+    """Unbiased pick from items using 32-bit chunks of beacon randomness."""
+    limit = (4294967296 // len(items)) * len(items)
+    for i in range(offset, len(hexstr) - 7, 8):
         n = int(hexstr[i:i + 8], 16)
-        if n >= limit:
-            continue
-        txt = LIBRARY[n % len(LIBRARY)]
-        if txt not in recent:
-            return txt
-    return LIBRARY[int(hexstr[:8], 16) % len(LIBRARY)]
+        if n < limit:
+            return items[n % len(items)], i + 8
+    extra = secrets.token_hex(32)
+    return choose(extra, 0, items)[0], len(hexstr)
+
+
+def pick_and_replace(st, hexstr):
+    pool = active_pool(st)
+    if not pool:
+        return None, None
+    text, nxt = choose(hexstr, 0, pool)
+    st["retired"].append(text)
+    spare = reserve_left(st)
+    replacement = None
+    if spare:
+        replacement, _ = choose(hexstr, nxt, spare)
+        st["promoted"].append(replacement)
+    return text, replacement
 
 
 def push(text):
@@ -150,8 +180,10 @@ def push(text):
 def deliver(st, trig):
     now = int(time.time())
     hexstr, source = beacon()
-    recent = {m["text"] for m in st["messages"][:8]}
-    text = pick(hexstr, recent)
+    text, replacement = pick_and_replace(st, hexstr)
+    if text is None:
+        event(st, now, "Anomaly detected, but every message has been used. Add more to continue.", "info")
+        return
     sent = push(text)
     st["messages"].insert(0, {
         "ts": now, "due": trig["due"], "text": text, "source": source,
@@ -159,6 +191,10 @@ def deliver(st, trig):
     })
     del st["messages"][300:]
     event(st, now, f"Message sent, picked by {source}" + ("" if sent else " (push failed)"), "info")
+    if replacement:
+        event(st, now, "That message is retired for good. A new one from the reserve took its place.", "info")
+    else:
+        event(st, now, "That message is retired for good. The reserve is empty, so the pool shrinks by one.", "info")
     print("delivered:", text, "|", source, "|", "pushed" if sent else "not pushed")
 
 
@@ -173,6 +209,8 @@ def main():
         st = fresh_state(now)
         event(st, now, "Engine started. Messages now come only from anomalies in the stream.", "info")
 
+    st.setdefault("retired", [])
+    st.setdefault("promoted", [])
     gap = now - st["last_ts"]
     if gap > MAX_CATCHUP:
         event(st, now, f"Engine was offline {gap // 3600} h; resuming the stream", "info")
@@ -195,6 +233,7 @@ def main():
         "ntfy_topic": CFG.get("ntfy_topic"), "trigger_z": TRIGGER_Z, "notable_z": NOTABLE_Z,
         "windows": WINDOWS, "expected_per_day": CFG.get("expected_per_day"),
     }
+    st["pool"] = {"active": len(active_pool(st)), "retired": len(st["retired"]), "reserve": len(reserve_left(st))}
 
     os.makedirs(os.path.join(out_dir, "synctext"), exist_ok=True)
     with open(os.path.join(out_dir, "synctext", "state.json"), "w") as f:

@@ -153,6 +153,7 @@
 
   <section class="panel">
     <div class="label">Received <b id="histCount">0</b></div>
+    <p class="hint" id="poolLine" style="margin-top:6px"></p>
     <ul class="history" id="history"></ul>
   </section>
 
@@ -172,6 +173,7 @@
         <div><b>Statistics engine.</b> It watches three sliding windows at once: the last minute, the last 10 minutes and the last hour. Deviations past 3.29 sigma are logged as notable and send nothing.</div>
         <div><b>The anomaly is the trigger.</b> When any window passes 4.2 sigma from chance, that moment fires a message. Nothing else does. Pure chance crosses that line roughly once every 2 to 3 days, so gaps of several days are normal. After a trigger the engine rests for an hour so one anomaly sends one message.</div>
         <div><b>Independent message draw.</b> At the trigger, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library of 365 (single words, images, questions and plain invitations), independent of the stream that triggered it. Then it is pushed to every subscribed phone.</div>
+        <div><b>Never twice.</b> Once a message is sent it is retired forever. A fresh line from a reserve bank, also chosen by the beacon, takes its place, so the pool stays at 365 until the reserve runs dry.</div>
       </div>
       <p class="fine">The engine runs on GitHub's servers every 5 minutes, generating every second of the stream that has passed since its last run, so alerts can land a few minutes after the moment of the anomaly. Each message records the exact second it was triggered. Randomness comes from the server's cryptographic generator, which draws on hardware entropy but is not a quantum device. The original SyncTXT ran on Psyleron's quantum REG hardware; a small always-on box with a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
     </details>
@@ -249,6 +251,7 @@
     // messages
     const h = $('history'); h.innerHTML = '';
     $('histCount').textContent = S.messages.length;
+    if (S.pool) $('poolLine').textContent = `${S.pool.active} messages waiting, ${S.pool.retired} retired for good, ${S.pool.reserve} in reserve. Each message is sent once, then replaced.`;
     if (!S.messages.length){ h.innerHTML = '<li class="empty-msg">No messages yet. The first one comes when the stream breaks from chance.</li>'; $('current').innerHTML = ''; }
     S.messages.slice(0, 40).forEach(m => {
       const li = document.createElement('li'); const d = new Date(m.ts*1000);
