@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SyncTXT, rebuilt</title>
+<meta name="description" content="A rebuild of Psyleron's SyncTXT: a continuous random event generator, a statistics engine watching it, and messages timed and chosen by chance.">
+<meta name="theme-color" content="#0b0e13">
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#11161e; --line:#1f2733; --ink:#e7ebef; --muted:#7d8a99; --dim:#4a5666;
+    --phos:#7fe0c9; --phos-dim:rgba(127,224,201,.18); --amber:#f2b45c; --rose:#ef7f86;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{font-family:var(--sans);line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+  a{color:var(--phos)}
+  .back{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  header{margin:18px 0 22px}
+  h1{font-family:var(--mono);font-weight:500;font-size:clamp(2rem,8vw,2.8rem);letter-spacing:-.02em}
+  h1 span{color:var(--phos)}
+  .lede{color:var(--muted);margin-top:6px;max-width:34em}
+  .status{display:flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+  .live .dot{background:var(--phos);box-shadow:0 0 0 0 var(--phos);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,224,201,.55)}70%{box-shadow:0 0 0 9px rgba(127,224,201,0)}100%{box-shadow:0 0 0 0 rgba(127,224,201,0)}}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .label{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .label b{color:var(--ink);font-weight:500;letter-spacing:.04em;text-transform:none;font-size:.78rem}
+  canvas{display:block;width:100%;margin-top:10px}
+  #walk{height:190px}
+  #strip{height:46px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .stat{border-top:1px solid var(--line);padding-top:8px}
+  .stat .v{font-family:var(--mono);font-size:1.02rem}
+  .stat .k{font-size:.68rem;color:var(--muted)}
+  @media (max-width:430px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .engine-log{list-style:none;margin-top:10px;font-family:var(--mono);font-size:.74rem;max-height:132px;overflow:auto}
+  .engine-log li{padding:5px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .engine-log li .t{color:var(--dim);margin-right:8px}
+  .engine-log li.hot{color:var(--amber)}
+  .engine-log li.quiet{font-style:italic}
+
+  .count{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px;flex-wrap:wrap}
+  #clock{font-family:var(--mono);font-size:clamp(2.6rem,13vw,3.6rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  #drift{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:right}
+  #drift .up{color:var(--phos)} #drift .down{color:var(--rose)}
+  .bar{height:3px;background:var(--line);border-radius:2px;margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--phos);transition:width .9s linear}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  button,select{font:inherit;font-size:.86rem;border-radius:10px;border:1px solid var(--line);background:#161c25;color:var(--ink);padding:10px 14px;cursor:pointer}
+  button.primary{background:var(--phos);color:#06231c;border-color:var(--phos);font-weight:600}
+  button:disabled{opacity:.45;cursor:default}
+  select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+  .hint{font-size:.74rem;color:var(--muted);margin-top:10px}
+
+  .msg{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;background:linear-gradient(180deg,#141b24,#10151c);margin-bottom:14px;overflow:hidden}
+  .msg.fresh{border-color:rgba(127,224,201,.55);animation:arrive 1.2s ease-out}
+  @keyframes arrive{from{transform:translateY(10px);opacity:0;box-shadow:0 0 0 0 rgba(127,224,201,.4)}to{transform:none;opacity:1;box-shadow:0 0 40px -10px rgba(127,224,201,.35)}}
+  .msg-head{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+  .msg-head strong{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px}
+  .msg-head svg{width:16px;height:16px}
+  .msg-body{font-family:var(--serif);font-size:clamp(1.35rem,5.6vw,1.7rem);line-height:1.3;margin:12px 0 12px}
+  .msg-meta{font-family:var(--mono);font-size:.68rem;color:var(--dim);line-height:1.6}
+  .empty-msg{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:1.1rem}
+
+  .history{list-style:none}
+  .history li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .history .h-text{font-family:var(--serif);font-size:1.02rem}
+  .history .h-meta{font-family:var(--mono);font-size:.66rem;color:var(--dim);margin-top:2px}
+
+  details{margin-top:4px}
+  summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  .how{counter-reset:s;margin-top:12px}
+  .how div{position:relative;padding:0 0 14px 34px;color:#c3cbd4;font-size:.9rem}
+  .how div::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font-family:var(--mono);font-size:.7rem;display:grid;place-items:center;color:var(--phos)}
+  .how b{color:var(--ink)}
+  .fine{font-size:.78rem;color:var(--muted);margin-top:6px}
+  footer{margin-top:28px;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; mountainscallgo</a>
+
+  <header>
+    <h1>Sync<span>TXT</span></h1>
+    <p class="lede">A random event generator runs without pause. A statistics engine watches it for improbable moments. Chance decides when a message arrives, and a fresh draw of chance decides what it says.</p>
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Idle. Press Start to open the stream.</span></div>
+  </header>
+
+  <section id="current"></section>
+
+  <section class="panel">
+    <div class="label">Next message <b id="freqLabel">Every 3 to 12 min</b></div>
+    <div class="count">
+      <div id="clock">--:--</div>
+      <div id="drift">The stream reshapes<br>this countdown live</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="controls">
+      <button class="primary" id="startBtn">Start</button>
+      <select id="freq" aria-label="Message frequency">
+        <option value="often">Often: 3 to 12 min</option>
+        <option value="steady">Steady: 30 to 120 min</option>
+        <option value="rare">Rare: 2 to 6 hours</option>
+      </select>
+      <button id="notifyBtn">Turn on alerts</button>
+      <button id="drawBtn">Draw now</button>
+    </div>
+    <p class="hint" id="hint">Keep this tab open. Alerts reach your phone while the page is running.</p>
+  </section>
+
+  <section class="panel">
+    <div class="label">Random event generator <b id="trialNow">200 bits per trial, 1 trial per second</b></div>
+    <canvas id="walk" aria-label="Cumulative deviation from chance"></canvas>
+    <canvas id="strip" aria-label="Recent trials"></canvas>
+    <div class="stats">
+      <div class="stat"><div class="v" id="sTrials">0</div><div class="k">trials</div></div>
+      <div class="stat"><div class="v" id="sCum">0</div><div class="k">cumulative deviation</div></div>
+      <div class="stat"><div class="v" id="sZ">0.00</div><div class="k">session z</div></div>
+      <div class="stat"><div class="v" id="sWin">0.00</div><div class="k">last 60s z</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="label">Statistical engine <b id="engineState">Watching for improbable events</b></div>
+    <ul class="engine-log" id="engineLog"><li class="quiet">Nothing unusual yet.</li></ul>
+  </section>
+
+  <section class="panel">
+    <div class="label">Received <b id="histCount">0</b></div>
+    <ul class="history" id="history"></ul>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary>How it works</summary>
+      <div class="how">
+        <div><b>Continuous stream.</b> Every second the generator draws 200 random bits and counts the ones. Pure chance averages 100. The graph tracks how far the running total wanders, inside a curve showing where 95% of chance walks stay.</div>
+        <div><b>Statistics engine.</b> It flags improbable moments: a 60 second window beyond p &lt; .01, a single trial beyond 2.8 standard deviations, or a long run of same-direction deviations.</div>
+        <div><b>Dynamic random countdown.</b> A random delivery time is set within your window. Each new trial pushes it earlier or later, and an improbable event can pull it in sharply. Future randomness keeps changing when the message lands.</div>
+        <div><b>Independent message draw.</b> At delivery, a fresh sample from the drand public randomness beacon (League of Entropy) picks the message from a library, independent of the stream that set the timing.</div>
+      </div>
+      <p class="fine">Sources: the stream uses your device's cryptographic random generator, which draws on hardware entropy but is not a quantum device. Messages come from the drand beacon, with a local fallback if it cannot be reached. The original SyncTXT ran on Psyleron's quantum REG hardware; a USB quantum RNG would be the high-fidelity upgrade. Whether intention can nudge a random stream is unproven. This is a rebuild for exploring the experience.</p>
+    </details>
+  </section>
+
+  <footer>mountainscallgo.com/synctext</footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- message library ----------
+  const LIBRARY = [
+    "What are you holding that is already finished?",
+    "The answer you keep circling is closer than the question.",
+    "Notice who you thought of just now.",
+    "Something small is asking for your full attention.",
+    "What would you do today if no one were keeping score?",
+    "Let the next conversation surprise you.",
+    "You already know which door. Why wait?",
+    "Look up. What is the first thing that moves?",
+    "An ending is making room.",
+    "Say the simple thing.",
+    "What did you promise yourself and forget?",
+    "Rest is part of the work.",
+    "The pattern only shows from a distance.",
+    "Who would be glad to hear from you right now?",
+    "Trust the slower answer.",
+    "Pay attention to the next coincidence.",
+    "What are you pretending not to see?",
+    "Begin before you feel ready.",
+    "This moment is not a rehearsal.",
+    "Let go of one thing on purpose.",
+    "The obstacle is pointing somewhere.",
+    "Ask a better question.",
+    "What would make today feel complete?",
+    "Not everything needs a reply.",
+    "Follow the curiosity, not the plan.",
+    "Your next step is smaller than you think.",
+    "Listen for what is not being said.",
+    "Something you dismissed deserves a second look.",
+    "Make room for the unexpected visitor.",
+    "What story are you telling about this?",
+    "Choose the kinder interpretation.",
+    "Stillness first. Then move.",
+    "There is a gift in the delay.",
+    "Notice what keeps returning.",
+    "Be where your feet are.",
+    "The timing is part of the message.",
+    "What would your future self thank you for?",
+    "Put the armor down for an hour.",
+    "Do the thing you keep almost doing.",
+    "The quiet idea is the strong one.",
+    "Look at it from the other side of the table.",
+    "Name what you want, plainly.",
+    "Leave it better than you found it.",
+    "Gratitude changes the view.",
+    "A small yes opens a large door.",
+    "You are allowed to change your mind.",
+    "Watch the edges of today.",
+    "Repair one thing.",
+    "Ask for help before you need it.",
+    "The answer is in the room with you.",
+    "Breathe out longer than you breathe in.",
+    "What are you building, really?",
+    "Let someone else be right.",
+    "Patience is information too.",
+    "Something is aligning. Stay open.",
+    "Write it down before it fades.",
+    "Take the long way once.",
+    "Notice the third option.",
+    "Trust what your body already knows.",
+    "Return to what you love.",
+    "Not yet is not never.",
+    "The question changes when you do.",
+    "Who taught you this? Thank them.",
+    "Set down a weight that was never yours.",
+    "The signal is in the repetition.",
+    "Simplify.",
+    "Say yes to the walk.",
+    "What would courage choose here?",
+    "You are not behind.",
+    "Look for the door that is already open."
+  ];
+
+  const FREQ = {
+    often:  {min:180,  max:720,   label:"Every 3 to 12 min"},
+    steady: {min:1800, max:7200,  label:"Every 30 to 120 min"},
+    rare:   {min:7200, max:21600, label:"Every 2 to 6 hours"}
+  };
+  const BITS = 200, MEAN = 100, VAR = 50, SD = Math.sqrt(VAR), WIN = 60;
+  const DRAND = "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/latest";
+
+  // ---------- storage (best effort) ----------
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+
+  // ---------- state ----------
+  const S = {
+    running:false, trials:0, cum:0, walk:[0], recent:[], window:[], runSign:0, runLen:0,
+    target:0, remaining:0, lastTick:0, timer:null, cooldown:{}, delivering:false,
+    freq: store.get('sync.freq','often'), history: store.get('sync.history',[])
+  };
+
+  const $ = id => document.getElementById(id);
+  const fmtTime = d => d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit', second:'2-digit'});
+
+  // ---------- randomness ----------
+  function popcount8(b){ b = b - ((b >> 1) & 0x55); b = (b & 0x33) + ((b >> 2) & 0x33); return (b + (b >> 4)) & 0x0f; }
+  function trial(){
+    const buf = new Uint8Array(BITS/8); crypto.getRandomValues(buf);
+    let ones = 0; for (const b of buf) ones += popcount8(b);
+    return ones;
+  }
+  function uniform(){ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+
+  // ---------- engine ----------
+  function log(text, hot){
+    const ul = $('engineLog');
+    const q = ul.querySelector('.quiet'); if (q) q.remove();
+    const li = document.createElement('li'); if (hot) li.className = 'hot';
+    li.innerHTML = `<span class="t">${fmtTime(new Date())}</span>`;
+    li.appendChild(document.createTextNode(text));
+    ul.prepend(li);
+    while (ul.children.length > 40) ul.lastChild.remove();
+  }
+  function pTwo(z){ // two-tailed p from z
+    const t = 1/(1+0.2316419*Math.abs(z));
+    const d = 0.3989423*Math.exp(-z*z/2);
+    const p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+    return 2*p;
+  }
+  function fmtP(p){ return p < 0.001 ? p.toExponential(1) : p.toFixed(3); }
+  function canFire(key, secs){ const now = S.trials; if ((S.cooldown[key]||-1e9) + secs > now) return false; S.cooldown[key] = now; return true; }
+
+  function anomaly(desc, strength){
+    log(desc, true);
+    $('engineState').textContent = 'Improbable event detected';
+    setTimeout(() => $('engineState').textContent = 'Watching for improbable events', 6000);
+    // an improbable event pulls the delivery in
+    const cut = 0.3 + 0.4*uniform();
+    const before = S.remaining;
+    S.remaining = Math.max(3, S.remaining * (1 - cut*strength));
+    const moved = Math.round(before - S.remaining);
+    if (moved > 0) showDrift(`event pulled delivery in ${fmtDur(moved)}`, 'up');
+  }
+
+  function step(){
+    const ones = trial();
+    const dev = ones - MEAN;
+    S.trials++; S.cum += dev;
+    S.walk.push(S.cum); if (S.walk.length > 3601) S.walk.shift();
+    S.recent.push(dev); if (S.recent.length > 90) S.recent.shift();
+    S.window.push(dev); if (S.window.length > WIN) S.window.shift();
+
+    // runs of same sign
+    const sign = Math.sign(dev);
+    if (sign !== 0 && sign === S.runSign) S.runLen++; else { S.runSign = sign; S.runLen = sign ? 1 : 0; }
+
+    // detection
+    const zt = dev / SD;
+    if (Math.abs(zt) >= 2.8 && canFire('trial', 20)) anomaly(`Single trial ${ones}/200, z = ${zt.toFixed(2)}, p = ${fmtP(pTwo(zt))}`, 0.6);
+    if (S.window.length === WIN){
+      const wz = S.window.reduce((a,b)=>a+b,0) / Math.sqrt(VAR*WIN);
+      if (Math.abs(wz) >= 2.58 && canFire('window', 45)) anomaly(`60 second window z = ${wz.toFixed(2)}, p = ${fmtP(pTwo(wz))}`, 1);
+    }
+    if (S.runLen === 9 && canFire('run', 30)) anomaly(`Run of 9 trials all ${S.runSign > 0 ? 'above' : 'below'} chance, p = ${fmtP(Math.pow(0.5, 8))}`, 0.8);
+
+    // dynamic countdown: every trial shifts the remaining time
+    const f = FREQ[S.freq];
+    const scale = (f.max - f.min) / 600;
+    const shift = -dev * 0.45 * scale;
+    S.remaining = Math.max(0, S.remaining - 1 + shift);
+    S.lastShift = shift;
+  }
+
+  function fmtDur(s){
+    s = Math.max(0, Math.round(s));
+    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+    return h ? `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}` : `${m}:${String(sec).padStart(2,'0')}`;
+  }
+  let driftTimer = null;
+  function showDrift(text, cls){
+    $('drift').innerHTML = `<span class="${cls}">${text}</span>`;
+    clearTimeout(driftTimer);
+    driftTimer = setTimeout(() => { driftTimer = null; $('drift').innerHTML = 'The stream reshapes<br>this countdown live'; }, 6000);
+  }
+
+  function arm(){
+    const f = FREQ[S.freq];
+    S.target = f.min + uniform()*(f.max - f.min);
+    S.remaining = S.target;
+    log(`Countdown armed at ${fmtDur(S.target)}`);
+  }
+
+  // ---------- tick loop (catches up after background throttling) ----------
+  function tick(){
+    const now = performance.now();
+    let n = Math.floor((now - S.lastTick) / 1000);
+    if (n <= 0) return;
+    S.lastTick += n*1000;
+    n = Math.min(n, 1800);
+    for (let i = 0; i < n; i++){
+      step();
+      if (S.remaining <= 0 && !S.delivering){ deliver('countdown'); break; }
+    }
+    render();
+  }
+
+  // ---------- delivery ----------
+  async function beaconSample(){
+    try {
+      const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
+      const r = await fetch(DRAND, {signal: ctrl.signal, cache: 'no-store'}); clearTimeout(t);
+      const j = await r.json();
+      if (!j.randomness) throw new Error('no randomness');
+      return {hex: j.randomness, source: `drand round ${j.round}`};
+    } catch(e){
+      const a = new Uint8Array(32); crypto.getRandomValues(a);
+      return {hex: [...a].map(b => b.toString(16).padStart(2,'0')).join(''), source: 'local fallback'};
+    }
+  }
+  function pick(hex){
+    const recent = new Set(S.history.slice(0,8).map(h => h.text));
+    for (let i = 0; i + 8 <= hex.length; i += 8){
+      const n = parseInt(hex.slice(i, i+8), 16);
+      const limit = Math.floor(4294967296 / LIBRARY.length) * LIBRARY.length;
+      if (n >= limit) continue;
+      const txt = LIBRARY[n % LIBRARY.length];
+      if (!recent.has(txt)) return txt;
+    }
+    return LIBRARY[parseInt(hex.slice(0,8),16) % LIBRARY.length];
+  }
+
+  async function deliver(why){
+    if (S.delivering) return;
+    S.delivering = true;
+    const zSession = S.trials ? S.cum / Math.sqrt(VAR*S.trials) : 0;
+    const sample = await beaconSample();
+    const text = pick(sample.hex);
+    const item = {text, at: Date.now(), source: sample.source, z: +zSession.toFixed(2), trials: S.trials, why};
+    S.history.unshift(item); S.history = S.history.slice(0, 100);
+    store.set('sync.history', S.history);
+    log(`Message delivered (${why === 'manual' ? 'manual draw' : 'countdown reached zero'}), picked by ${sample.source}`);
+    showMessage(item, true);
+    renderHistory();
+    notify(text);
+    if (navigator.vibrate) try { navigator.vibrate([60,80,60]); } catch(e){}
+    if (why === 'countdown') arm();
+    S.delivering = false;
+    render();
+  }
+
+  function showMessage(item, fresh){
+    const d = new Date(item.at);
+    $('current').innerHTML = `
+      <div class="msg${fresh ? ' fresh' : ''}">
+        <div class="msg-head"><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg>Synchronicity</strong><span>${fresh ? 'now' : fmtTime(d)}</span></div>
+        <div class="msg-body"></div>
+        <div class="msg-meta">${d.toLocaleDateString()} ${fmtTime(d)} &middot; ${item.source} &middot; stream z ${item.z} after ${item.trials} trials</div>
+      </div>`;
+    $('current').querySelector('.msg-body').textContent = item.text;
+  }
+
+  function renderHistory(){
+    const ul = $('history'); ul.innerHTML = '';
+    $('histCount').textContent = S.history.length;
+    if (!S.history.length){ ul.innerHTML = '<li class="empty-msg">No messages yet.</li>'; return; }
+    S.history.slice(0, 30).forEach(h => {
+      const li = document.createElement('li');
+      const d = new Date(h.at);
+      li.innerHTML = `<div class="h-text"></div><div class="h-meta">${d.toLocaleDateString()} ${fmtTime(d)} &middot; ${h.source} &middot; z ${h.z}</div>`;
+      li.querySelector('.h-text').textContent = h.text;
+      ul.appendChild(li);
+    });
+  }
+
+  // ---------- notifications ----------
+  let swReg = null;
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js').then(r => swReg = r).catch(() => {});
+  }
+  function notifSupported(){ return 'Notification' in window; }
+  function updateNotifyBtn(){
+    const b = $('notifyBtn');
+    if (!notifSupported()){ b.textContent = 'Alerts unsupported'; b.disabled = true; return; }
+    if (Notification.permission === 'granted'){ b.textContent = 'Alerts on'; b.disabled = true; }
+    else if (Notification.permission === 'denied'){ b.textContent = 'Alerts blocked'; b.disabled = true; }
+  }
+  async function notify(text){
+    if (!notifSupported() || Notification.permission !== 'granted') return;
+    const opts = {body: text, tag: 'synctxt', renotify: true, icon: undefined};
+    try {
+      const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
+      if (reg) { await reg.showNotification('Synchronicity', opts); return; }
+      new Notification('Synchronicity', opts);
+    } catch(e){}
+  }
+
+  // ---------- drawing ----------
+  function sizeCanvas(c){
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(r.width*dpr) || c.height !== Math.round(r.height*dpr)){
+      c.width = Math.round(r.width*dpr); c.height = Math.round(r.height*dpr);
+    }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {ctx, w: r.width, h: r.height};
+  }
+  function drawWalk(){
+    const {ctx, w, h} = sizeCanvas($('walk'));
+    ctx.clearRect(0,0,w,h);
+    const pts = S.walk, n = pts.length - 1;
+    const start = S.trials - n; // trial index of pts[0]
+    const span = Math.max(n, 120);
+    const env = k => 1.96 * Math.sqrt(VAR * Math.max(k,0));
+    let maxAbs = env(start + span) * 1.15;
+    for (const p of pts) maxAbs = Math.max(maxAbs, Math.abs(p - pts[0]) * 1.1, 10);
+    const X = i => (i / span) * w, Y = v => h/2 - (v / maxAbs) * (h/2 - 6);
+
+    // zero line
+    ctx.strokeStyle = '#1f2733'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+    // 95% envelope relative to window start
+    ctx.fillStyle = 'rgba(127,224,201,.05)'; ctx.strokeStyle = 'rgba(127,224,201,.22)'; ctx.setLineDash([3,4]);
+    ctx.beginPath();
+    for (let i = 0; i <= span; i += 2) ctx.lineTo(X(i), Y(env(i)));
+    for (let i = span; i >= 0; i -= 2) ctx.lineTo(X(i), Y(-env(i)));
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    // walk
+    ctx.strokeStyle = '#7fe0c9'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    pts.forEach((p, i) => { const x = X(i), y = Y(p - pts[0]); i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); });
+    ctx.stroke();
+    if (n > 0){
+      const x = X(n), y = Y(pts[n] - pts[0]);
+      ctx.fillStyle = '#7fe0c9'; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#4a5666'; ctx.font = '10px ui-monospace, Menlo, monospace';
+    ctx.fillText('chance', 4, h/2 - 4);
+    ctx.fillText('95% band', 4, 12);
+  }
+  function drawStrip(){
+    const {ctx, w, h} = sizeCanvas($('strip'));
+    ctx.clearRect(0,0,w,h);
+    const r = S.recent, N = 90, bw = w / N;
+    r.forEach((d, i) => {
+      const x = (N - r.length + i) * bw;
+      const hh = Math.min(Math.abs(d) / (3*SD), 1) * (h/2 - 2);
+      const hot = Math.abs(d) >= 2.8*SD;
+      ctx.fillStyle = hot ? '#f2b45c' : (d >= 0 ? 'rgba(127,224,201,.75)' : 'rgba(125,138,153,.7)');
+      ctx.fillRect(x + bw*0.2, d >= 0 ? h/2 - hh : h/2, Math.max(1, bw*0.6), Math.max(1, hh));
+    });
+  }
+
+  function render(){
+    $('sTrials').textContent = S.trials.toLocaleString();
+    $('sCum').textContent = (S.cum > 0 ? '+' : '') + S.cum;
+    const z = S.trials ? S.cum / Math.sqrt(VAR*S.trials) : 0;
+    $('sZ').textContent = z.toFixed(2);
+    const wz = S.window.length ? S.window.reduce((a,b)=>a+b,0) / Math.sqrt(VAR*S.window.length) : 0;
+    $('sWin').textContent = wz.toFixed(2);
+    if (S.recent.length) $('trialNow').textContent = `last trial ${MEAN + S.recent[S.recent.length-1]}/200`;
+    $('clock').textContent = S.running ? fmtDur(S.remaining) : '--:--';
+    $('bar').style.width = S.running && S.target ? Math.max(0, Math.min(100, 100 * (1 - S.remaining / S.target))) + '%' : '0%';
+    drawWalk(); drawStrip();
+  }
+
+  // ---------- controls ----------
+  function setStatus(live, text){
+    $('status').classList.toggle('live', live);
+    $('statusText').textContent = text;
+  }
+  function start(){
+    S.running = true; S.lastTick = performance.now();
+    if (!S.remaining) arm();
+    S.timer = setInterval(tick, 250);
+    $('startBtn').textContent = 'Pause';
+    setStatus(true, 'Stream open. Generating 200 bits per second.');
+    log('Stream opened');
+  }
+  function pause(){
+    S.running = false; clearInterval(S.timer);
+    $('startBtn').textContent = 'Resume';
+    setStatus(false, 'Paused. The countdown is frozen.');
+    log('Stream paused');
+    render();
+  }
+  $('startBtn').onclick = () => S.running ? pause() : start();
+  $('freq').value = S.freq;
+  $('freqLabel').textContent = FREQ[S.freq].label;
+  $('freq').onchange = e => {
+    S.freq = e.target.value; store.set('sync.freq', S.freq);
+    $('freqLabel').textContent = FREQ[S.freq].label;
+    if (S.running) arm(); else S.remaining = 0;
+    render();
+  };
+  $('notifyBtn').onclick = async () => {
+    if (!notifSupported()) return;
+    try { await Notification.requestPermission(); } catch(e){}
+    updateNotifyBtn();
+  };
+  $('drawBtn').onclick = () => deliver('manual');
+
+  // live drift readout every few seconds
+  setInterval(() => {
+    if (!S.running || !S.recent.length) return;
+    const last5 = S.recent.slice(-5).reduce((a,b)=>a+b,0);
+    const f = FREQ[S.freq], scale = (f.max - f.min)/600;
+    const net = Math.round(-last5 * 0.45 * scale);
+    if (net === 0) return;
+    if (driftTimer) return; // an engine event is being shown
+    $('drift').innerHTML = net > 0
+      ? `<span class="down">stream pushed delivery<br>later by ${net}s</span>`
+      : `<span class="up">stream pulled delivery<br>earlier by ${-net}s</span>`;
+  }, 5000);
+
+  window.addEventListener('resize', render);
+  updateNotifyBtn();
+  renderHistory();
+  if (S.history.length) showMessage(S.history[0], false);
+  render();
+})();
+</script>
+</body>
+</html>
