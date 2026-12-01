@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountains Call, Go</title>
+<meta name="description" content="An idea sandbox. Every idea gets its own trail.">
+<style>
+  :root { --ink:#1d2421; --muted:#5f6b66; --bg:#f4f1ea; --line:#d9d3c7; --accent:#2f5d50; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Georgia, "Iowan Old Style", serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+  header { padding:64px 24px 40px; max-width:760px; margin:0 auto; }
+  svg.ridge { display:block; width:100%; height:90px; margin-bottom:28px; }
+  h1 { font-size:clamp(2.2rem,6vw,3.4rem); font-weight:normal; letter-spacing:-0.01em; }
+  .tag { color:var(--muted); font-style:italic; margin-top:8px; font-size:1.1rem; }
+  main { max-width:760px; margin:0 auto; padding:0 24px 80px; }
+  h2 { font-family: ui-sans-serif, system-ui, sans-serif; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:8px; }
+  ul { list-style:none; }
+  li { border-bottom:1px solid var(--line); }
+  li a { display:flex; justify-content:space-between; gap:16px; padding:18px 0; text-decoration:none; color:var(--ink); }
+  li a:hover .name { color:var(--accent); }
+  .name { font-size:1.2rem; }
+  .date { font-family: ui-sans-serif, system-ui, sans-serif; font-size:.85rem; color:var(--muted); white-space:nowrap; }
+  .empty { padding:18px 0; color:var(--muted); font-style:italic; }
+  footer { max-width:760px; margin:0 auto; padding:0 24px 40px; font-family: ui-sans-serif, system-ui, sans-serif; font-size:.8rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <svg class="ridge" viewBox="0 0 760 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 L90 38 L150 62 L250 12 L330 55 L410 30 L500 70 L590 22 L680 58 L760 40 L760 90 Z" fill="#2f5d50" opacity=".85"/>
+    <path d="M0 90 L120 60 L210 78 L300 48 L420 80 L520 52 L640 82 L760 64 L760 90 Z" fill="#1d2421" opacity=".9"/>
+  </svg>
+  <h1>Mountains Call, Go</h1>
+  <p class="tag">An idea sandbox. Every idea gets its own trail.</p>
+</header>
+<main>
+  <h2>Ideas</h2>
+  <ul id="ideas">
+    <!-- IDEAS:START -->
+    <li class="empty">First idea coming soon.</li>
+    <!-- IDEAS:END -->
+  </ul>
+</main>
+<footer>mountainscallgo.com</footer>
+</body>
+</html>
