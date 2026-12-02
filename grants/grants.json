@@ -10,16 +10,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 85,
    "close_date": "2027-03-23",
-   "days_left": 112,
+   "days_left": 111,
    "award_ceiling": 1000000,
    "total_funding": 9000000,
    "posted_date": "2026-08-21",
    "keywords": "adolescent, behavioral health, children, mental health, opioid, oral health",
    "summary": "The RCORP-Child and Adolescent Behavioral Health Program provides funding to rural communities to establish and expand behavioral health care services, including mental health and substance use disorder for rural children and adolescents.",
    "url": "https://www.grants.gov/search-results-detail/363687",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "AZ-RHTP-BY2",
@@ -37,10 +37,10 @@
    "keywords": "rural health, telehealth, behavioral health, RHTP",
    "summary": "AHCCCS has released all Budget Year 1 competitive solicitations (all closed Aug 2026) and says ADHS and OEO opportunities will be added. Program runs through Oct 2030 on annual budget periods. Builds directly on the AZ Rural Behavioral Health Network award.",
    "url": "https://www.azahcccs.gov/AHCCCS/Initiatives/RHTP/",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363389",
@@ -52,16 +52,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 82,
    "close_date": "2027-03-15",
-   "days_left": 104,
+   "days_left": 103,
    "award_ceiling": null,
    "total_funding": 7500000,
    "posted_date": "2026-07-29",
    "keywords": "behavioral health, chronic disease, federally qualified, fqhc, health center, hiv",
    "summary": "The purpose of this demonstration project is to support coordinated Clinic and Community Collaboratives (CCCs) to integrate HIV care with broader women's health services in jurisdictions with disproportionately high HIV disease burden to improve HIV-related outcomes, overall health, and quality of life among WWH. Organizations will be funded to implement 4 strategies: (1) Integrate HIV care with b",
    "url": "https://www.grants.gov/search-results-detail/363389",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "VHF-SPARK",
@@ -80,9 +80,9 @@
    "summary": "One-year planning grants for collaboratives working toward systemic change on a specific health disparity. Discovery intake due Jan 22, 2027; invited submissions due Feb 4, 2027; awards Mar 26, 2027. Spring cycle: Discovery Apr 23, submission May 6, 2027. Strong fit for HFZ / Well-Being Initiative planning.",
    "url": "https://www.vitalysthealth.org/partnering-with-vitalyst/",
    "verified": "2026-12-01",
-   "days_left": 52,
+   "days_left": 51,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363415",
@@ -94,16 +94,37 @@
    "focus_area": "Youth & Families",
    "fit_score": 79,
    "close_date": "2027-02-02",
-   "days_left": 63,
+   "days_left": 62,
    "award_ceiling": 200000,
    "total_funding": 3000000,
    "posted_date": "2026-07-31",
    "keywords": "children, hiv, youth",
    "summary": "The purpose of this supplemental funding is to strengthen organizational infrastructure and increase capacity to develop, enhance, or expand access to high quality family-centered HIV care services. The activities fall under two categories: HIV Care Innovation and Infrastructure Development.",
    "url": "https://www.grants.gov/search-results-detail/363415",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
+  },
+  {
+   "id": "GG-363686",
+   "source_type": "Federal (Grants.gov)",
+   "funder": "Health Resources and Services Administration",
+   "number": "HRSA-27-040",
+   "title": "Rural Communities Opioid Response Program - Overdose Response",
+   "status": "Forecasted",
+   "focus_area": "Behavioral Health & SUD",
+   "fit_score": 79,
+   "close_date": "2027-04-30",
+   "days_left": 149,
+   "award_ceiling": 300000,
+   "total_funding": 10500000,
+   "posted_date": "2026-08-21",
+   "keywords": "behavioral health, opioid, oral health, overdose, substance use",
+   "summary": "RCORP \u2013 Overdose Response supports rural areas to address immediate, short-term substance use disorder (SUD) and related behavioral health service needs. Specifically, RCORP \u2013 Overdose Response funds focused efforts that reduce the risk of opioid-related overdose, improve local response to overdose and SUD, and promote long-term recovery and health. Funding will support communities in meeting at l",
+   "url": "https://www.grants.gov/search-results-detail/363686",
+   "verified": "2026-12-02",
+   "first_seen": "2026-12-01",
+   "is_new": false
   },
   {
    "id": "GG-355646",
@@ -122,9 +143,9 @@
    "keywords": "behavioral health, children, health disparities, health equity, minority health, oral health",
    "summary": "The Health Equity Data Access program (HEDAP) provides funding for six (6) \u201cseats\u201d in the CMS Virtual Research Data Center (VRDC). The VRDC assists researchers in gaining access to CMS restricted data for minority health research. Seats, in this context are defined as an individual user with VRDC access. These researchers will conduct health services research on health care topics such as physical",
    "url": "https://www.grants.gov/search-results-detail/355646",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363411",
@@ -136,16 +157,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 75,
    "close_date": "2027-01-20",
-   "days_left": 50,
+   "days_left": 49,
    "award_ceiling": 735000,
    "total_funding": 10350000,
    "posted_date": "2026-07-31",
    "keywords": "children, health center, maternal, nutrition, training program",
    "summary": "The purpose of this program is to improve the nutrition and overall well-being of mothers, children, and families. MCH Nutrition Training Programs will provide interdisciplinary graduate education to build a skilled workforce, provide technical assistance to state Title V and other MCH programs, expand nutrition education and career pathways, and improve access to high-quality nutrition services t",
    "url": "https://www.grants.gov/search-results-detail/363411",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "MERCY-CARES",
@@ -166,7 +187,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "VHF-SYSCHANGE",
@@ -187,7 +208,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363533",
@@ -199,37 +220,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 67,
    "close_date": "2027-01-20",
-   "days_left": 50,
+   "days_left": 49,
    "award_ceiling": 75000,
    "total_funding": 375000,
    "posted_date": "2026-08-11",
    "keywords": "children, chronic disease, mental health, nutrition, physical activity",
    "summary": "The purpose of the Healthy Tomorrows Partnership for Children Program (HTPCP) is to support community-based projects that promote access to preventive clinical and public health services for children. The projects should address mental health, nutrition/health education, and/or physical activity to improve childhood chronic disease prevention in rural areas and communities with limited access to c",
    "url": "https://www.grants.gov/search-results-detail/363533",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
-  },
-  {
-   "id": "GG-363686",
-   "source_type": "Federal (Grants.gov)",
-   "funder": "Health Resources and Services Administration",
-   "number": "HRSA-27-040",
-   "title": "Rural Communities Opioid Response Program - Overdose Response",
-   "status": "Forecasted",
-   "focus_area": "Behavioral Health & SUD",
-   "fit_score": 67,
-   "close_date": "2027-03-10",
-   "days_left": 99,
-   "award_ceiling": 300000,
-   "total_funding": 10500000,
-   "posted_date": "2026-08-21",
-   "keywords": "opioid, overdose, substance use",
-   "summary": "The purpose of the Rural Communities Opioid Response Program (RCORP) - Overdose Response is to support improving health care in rural areas by addressing their immediate and short-term needs related to the provision of substance use disorder services. RCORP Overdose Response aims to reduce and prevent the risk of overdoses in rural areas.",
-   "url": "https://www.grants.gov/search-results-detail/363686",
-   "verified": "2026-12-01",
-   "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363516",
@@ -241,16 +241,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 67,
    "close_date": "2027-03-18",
-   "days_left": 107,
+   "days_left": 106,
    "award_ceiling": 48596938,
    "total_funding": 703839146,
    "posted_date": "2026-08-10",
    "keywords": "children, early childhood, maternal",
    "summary": "The purpose of the Maternal, Infant, and Early Childhood Home Visiting (MIECHV) Program is to improve maternal and child health, early childhood development, and family well-being by providing pregnant women and families with young children voluntary, evidence-based home visiting services.",
    "url": "https://www.grants.gov/search-results-detail/363516",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363277",
@@ -262,16 +262,16 @@
    "focus_area": "Community Health & Equity",
    "fit_score": 67,
    "close_date": "2027-05-01",
-   "days_left": 151,
+   "days_left": 150,
    "award_ceiling": 300000,
    "total_funding": 4500000,
    "posted_date": "2026-07-22",
    "keywords": "chronic disease, nutrition, telehealth",
    "summary": "The Telehealth Nutrition Services Network Grant Program will support telehealth networks that improve access to quality health care services through telehealth technology. This program will use telehealth nutrition services to help prevent and manage chronic diseases.",
    "url": "https://www.grants.gov/search-results-detail/363277",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "BHHS-LEGACY",
@@ -292,7 +292,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "AZCH-GIVING",
@@ -310,10 +310,10 @@
    "keywords": "health plan, access to care, behavioral health, capital, food security, workforce",
    "summary": "Invitation-only giving: organizations get an access code from their Arizona Complete Health Community Relations Lead. Applications open each January and stay open until funds run out, with monthly review; types are event sponsorships, outcomes-based partnerships and capital grants. Focus areas include chronic and behavioral health, prevention, health-related social needs, access to care and workforce.",
    "url": "https://www.azcompletehealth.com/community-giving.html",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363111",
@@ -325,16 +325,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 61,
    "close_date": "2026-12-11",
-   "days_left": 10,
+   "days_left": 9,
    "award_ceiling": 2880000,
    "total_funding": 20960000,
    "posted_date": "2026-10-29",
    "keywords": "health center, primary care, residency, training program",
    "summary": "The purpose of the THCGME Program is to provide maintenance funding to support the training of residents in existing HRSA-supported primary care residency training programs in community-based ambulatory patient care centers. These programs will prepare residents to provide high-quality care, particularly in rural and medically vulnerable communities, and develop competencies to serve a wide range ",
    "url": "https://www.grants.gov/search-results-detail/363111",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363600",
@@ -345,17 +345,17 @@
    "status": "Forecasted",
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 61,
-   "close_date": "2027-03-23",
-   "days_left": 112,
+   "close_date": "2027-04-30",
+   "days_left": 149,
    "award_ceiling": 5000000,
    "total_funding": 5000000,
    "posted_date": "2026-08-14",
    "keywords": "behavioral health, opioid, oral health, rural health",
    "summary": "The purpose of the Rural Communities Opioid Response Program (RCORP) - Evaluation is to evaluate the impact of rural behavioral health strategies and methods employed under the RCORP initiative, and to develop evaluation tools and resources for use in rural communities to inform future community-led rural health initiatives",
    "url": "https://www.grants.gov/search-results-detail/363600",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-364232",
@@ -367,16 +367,16 @@
    "focus_area": "Telehealth & Rural",
    "fit_score": 61,
    "close_date": "2027-05-28",
-   "days_left": 178,
+   "days_left": 177,
    "award_ceiling": 1000000,
    "total_funding": 1000000,
    "posted_date": "2026-11-05",
    "keywords": "health information technology, rural health",
    "summary": "The purpose of this program is to help rural communities address emerging challenges and gaps in leveraging health information technology to improve health and wellness.",
    "url": "https://www.grants.gov/search-results-detail/364232",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "RWJF-COMPASSION",
@@ -397,7 +397,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363809",
@@ -416,9 +416,9 @@
    "keywords": "behavioral health, mental health, oral health, substance use, suicide",
    "summary": "The purpose of this program is to support a comprehensive, public health, and evidence-based approach for colleges and universities that: improves access to behavioral health services for all college students, including those at risk for suicide, depression, serious mental illness, and substance use disorders that can lead to school failure; prevents and mitigates suicide, mental health conditions",
    "url": "https://www.grants.gov/search-results-detail/363809",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363812",
@@ -437,9 +437,9 @@
    "keywords": "children, mental health, youth",
    "summary": "The purpose of this program is to provide comprehensive community mental health services to children, youth, and young adults, birth through age 21 with a serious emotional disturbance, which may include efforts to identify and serve children at risk, and their families.",
    "url": "https://www.grants.gov/search-results-detail/363812",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363419",
@@ -451,37 +451,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 55,
    "close_date": "2026-12-30",
-   "days_left": 29,
+   "days_left": 28,
    "award_ceiling": 19182000,
    "total_funding": 462446000,
    "posted_date": "2026-11-30",
    "keywords": "health center, health center program, service area competition",
    "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
    "url": "https://www.grants.gov/search-results-detail/363419",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
-  },
-  {
-   "id": "GG-364299",
-   "source_type": "Federal (Grants.gov)",
-   "funder": "Health Resources and Services Administration",
-   "number": "HRSA-27-113",
-   "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
-   "status": "Open",
-   "focus_area": "Primary Care & Health Centers",
-   "fit_score": 55,
-   "close_date": "2026-12-30",
-   "days_left": 29,
-   "award_ceiling": 6676000,
-   "total_funding": 6676000,
-   "posted_date": "2026-11-30",
-   "keywords": "health center, health center program, service area competition",
-   "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
-   "url": "https://www.grants.gov/search-results-detail/364299",
-   "verified": "2026-12-01",
-   "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363420",
@@ -493,16 +472,37 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 55,
    "close_date": "2026-12-30",
-   "days_left": 29,
+   "days_left": 28,
    "award_ceiling": 22024900,
    "total_funding": 422423000,
    "posted_date": "2026-11-30",
    "keywords": "health center, health center program, service area competition",
    "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
    "url": "https://www.grants.gov/search-results-detail/363420",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
+  },
+  {
+   "id": "GG-364299",
+   "source_type": "Federal (Grants.gov)",
+   "funder": "Health Resources and Services Administration",
+   "number": "HRSA-27-113",
+   "title": "Fiscal Year (FY) 2027 Service Area Competition (SAC)",
+   "status": "Open",
+   "focus_area": "Primary Care & Health Centers",
+   "fit_score": 55,
+   "close_date": "2026-12-30",
+   "days_left": 28,
+   "award_ceiling": 6676000,
+   "total_funding": 6676000,
+   "posted_date": "2026-11-30",
+   "keywords": "health center, health center program, service area competition",
+   "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
+   "url": "https://www.grants.gov/search-results-detail/364299",
+   "verified": "2026-12-02",
+   "first_seen": "2026-12-01",
+   "is_new": false
   },
   {
    "id": "GG-363421",
@@ -514,16 +514,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 55,
    "close_date": "2027-01-08",
-   "days_left": 38,
+   "days_left": 37,
    "award_ceiling": 15335500,
    "total_funding": 288945600,
    "posted_date": "2026-07-31",
    "keywords": "health center, health center program, service area competition",
    "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
    "url": "https://www.grants.gov/search-results-detail/363421",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363777",
@@ -535,16 +535,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 55,
    "close_date": "2027-01-08",
-   "days_left": 38,
+   "days_left": 37,
    "award_ceiling": 1500231,
    "total_funding": 49601000,
    "posted_date": "2026-09-01",
    "keywords": "health center, health center program, service area competition",
    "summary": "The FY 2027 Health Center Program Service Area Competition (SAC) funding improves the health of medically underserved communities and populations by providing grants to support the delivery of comprehensive, high-quality preventive and primary health care services in the United States and its territories. For each SAC Notice of Funding Opportunity (NOFO), service areas available for competition ar",
    "url": "https://www.grants.gov/search-results-detail/363777",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ACF-SUMMER-YOUTH",
@@ -563,9 +563,9 @@
    "summary": "A pooled fund run by local funders to enrich, enhance and expand summer programs for children and youth in Maricopa County. Open Nov 30, 2026 to Jan 8, 2027 for 501(c)(3)s, schools, faith-based groups, tribes and public agencies. Could support summer youth activities at the Barrios Unidos, Smith and Green Valley Rec Centers.",
    "url": "https://www.azfoundation.org/nonprofits/grant-opportunities/",
    "verified": "2026-12-01",
-   "days_left": 38,
+   "days_left": 37,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363392",
@@ -577,16 +577,16 @@
    "focus_area": "Community Health & Equity",
    "fit_score": 55,
    "close_date": "2027-02-11",
-   "days_left": 72,
+   "days_left": 71,
    "award_ceiling": 1000000,
    "total_funding": 5000000,
    "posted_date": "2026-07-30",
    "keywords": "health center, health center program, nutrition",
    "summary": "Fiscal Year (FY) 2027 Regional Nutrition Hubs (RNH) will support region-specific technical assistance (TA) on expanding high-quality nutrition services to the Health Resources and Services Administration's (HRSA) Health Center Program (H80) award recipients and look-alikes (health centers). Nutrition services prevent, manage, and treat diseases and conditions through nutritional and food-based int",
    "url": "https://www.grants.gov/search-results-detail/363392",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363601",
@@ -598,16 +598,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 55,
    "close_date": "2027-04-06",
-   "days_left": 126,
+   "days_left": 125,
    "award_ceiling": 500000,
    "total_funding": 3000000,
    "posted_date": "2026-08-14",
    "keywords": "behavioral health, opioid, oral health",
    "summary": "The Rural Communities Opioid Response Program (RCORP) - Community Systems Development provides funding to communities in rural areas to develop and/or expand behavioral health systems of care through formalized networks that expand operational and clinical service capacity regionally through coordinated implementation of evidence-based SUD prevention, treatment, recovery, and related services.",
    "url": "https://www.grants.gov/search-results-detail/363601",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "VHF-TA",
@@ -628,7 +628,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "DDAZ-2028",
@@ -649,7 +649,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "COMMONSPIRIT-CHIG",
@@ -670,7 +670,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363141",
@@ -682,16 +682,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 54,
    "close_date": "2027-02-01",
-   "days_left": 62,
+   "days_left": 61,
    "award_ceiling": 500000,
    "total_funding": 12000000,
    "posted_date": "2026-07-09",
    "keywords": "suicide, youth",
    "summary": "The Centers for Disease Control and Prevention's (CDC) National Center for Injury Prevention and Control (NCIPC) seeks investigator-initiated research proposals to evaluate primary prevention-focused approaches to reduce suicide and interpersonal violence among youth and young adults (ages 10 to 24 years). This NOFO will support the evaluation of existing primary prevention approaches (i.e., appro",
    "url": "https://www.grants.gov/search-results-detail/363141",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "PHX-FTC",
@@ -709,10 +709,10 @@
    "keywords": "HIV, testing, PrEP, wraparound",
    "summary": "Quarterly requests from nonprofits registered as City of Phoenix vendors, submitted at phoenix.gov/hivphx. The Q3 window opens Jan 1, 2027 and closes Jan 15, 2027 (decisions by Feb 26); Q4 runs Apr 1 to Apr 16, 2027. Priority order is testing and care (kits, labs, PrEP/PEP), then wraparound services, then education; requests of $10K or more must reach over 200 people.",
    "url": "https://www.phoenix.gov/content/dam/phoenix/humanservicessite/documents/strategic-initiatives/FTC%20Funding%20Opportunties%20Guidelines%20FY26-27.pdf",
-   "verified": "2026-12-01",
-   "days_left": 45,
+   "verified": "2026-12-02",
+   "days_left": 44,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "PIPER-HEALTH",
@@ -733,7 +733,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363508",
@@ -745,16 +745,16 @@
    "focus_area": "Workforce",
    "fit_score": 49,
    "close_date": "2027-03-18",
-   "days_left": 107,
+   "days_left": 106,
    "award_ceiling": 750000,
    "total_funding": 11250000,
    "posted_date": "2026-08-07",
    "keywords": "residency, rural health",
    "summary": "The Rural Residency Planning and Development (RRPD) program improves and expands rural health care access. It does this by developing new, accredited, sustainable rural residency programs, including rural track programs (RTPs). Newly created rural physician residency programs increase training and ultimately practice in rural areas to address physician shortages. The RRPD program provides start-up",
    "url": "https://www.grants.gov/search-results-detail/363508",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363412",
@@ -766,16 +766,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 49,
    "close_date": "2027-03-18",
-   "days_left": 107,
+   "days_left": 106,
    "award_ceiling": 1000000,
    "total_funding": 1000000,
    "posted_date": "2026-07-31",
    "keywords": "maternal, nutrition",
    "summary": "The purpose of this program is to improve maternal and infant outcomes by preventing contact with harmful materials before, during, and after pregnancy. This program aims to improve maternal and infant health outcomes by preventing harmful exposures before, during, and after pregnancy. It supports a national expert-staffed call center that provides timely, evidence-based information and personaliz",
    "url": "https://www.grants.gov/search-results-detail/363412",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363581",
@@ -787,16 +787,16 @@
    "focus_area": "Telehealth & Rural",
    "fit_score": 49,
    "close_date": "2027-03-23",
-   "days_left": 112,
+   "days_left": 111,
    "award_ceiling": 100000,
    "total_funding": 1000000,
    "posted_date": "2026-08-13",
    "keywords": "health information technology, rural health",
    "summary": "The Rural Health Network Development Planning Program supports the planning and development of rural integrated health care networks with specific focus on collaboration of entities to establish or improve local capacity and care coordination in underserved communities. Specifically, the program uses the concept of developing networks as a strategy for linking rural health care network participant",
    "url": "https://www.grants.gov/search-results-detail/363581",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363410",
@@ -808,16 +808,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 45,
    "close_date": "2027-01-20",
-   "days_left": 50,
+   "days_left": 49,
    "award_ceiling": 459370,
    "total_funding": 4164330,
    "posted_date": "2026-07-31",
    "keywords": "adolescent, chronic disease, training program",
    "summary": "The Leadership Education in Adolescent Health (LEAH) Program establishes adolescent and young adult (AYA) health graduate training programs that aim to expand access to high quality, team-based health care for the AYA population. The LEAH program trains health care professionals who can address chronic disease prevention in adolescents and young adults.",
    "url": "https://www.grants.gov/search-results-detail/363410",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-364173",
@@ -836,9 +836,9 @@
    "keywords": "addiction, opioid, overdose",
    "summary": "The purpose of this program is to train first responders and communities in administering and distributing opioid overdose reversal medications (OORM).",
    "url": "https://www.grants.gov/search-results-detail/364173",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "PHX-FOOD",
@@ -856,10 +856,10 @@
    "keywords": "nutrition, food insecurity, community health",
    "summary": "$5K-$20K for food-system projects inside Phoenix. The 2027 round closed Aug 31, 2026; expect the next window in late summer 2027. Could pair with Rec Center programming.",
    "url": "https://www.phoenix.gov/administration/departments/oep/oep-programs/food/food-systems.html",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ACF-COMPETITIVE",
@@ -880,7 +880,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363167",
@@ -892,16 +892,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 43,
    "close_date": "2027-01-18",
-   "days_left": 48,
+   "days_left": 47,
    "award_ceiling": 700000,
    "total_funding": 700000,
    "posted_date": "2026-07-13",
    "keywords": "hiv",
    "summary": "The purpose of this cooperative agreement is to provide tools, training and technical assistance (TA) to RWHAP Parts A and B recipients and their planning bodies to support integrated HIV prevention and care planning, maximizing resources and stregthening the system of HIV care and treatment.",
    "url": "https://www.grants.gov/search-results-detail/363167",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363414",
@@ -913,16 +913,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 43,
    "close_date": "2027-01-20",
-   "days_left": 50,
+   "days_left": 49,
    "award_ceiling": 750000,
    "total_funding": 750000,
    "posted_date": "2026-07-31",
    "keywords": "hiv",
    "summary": "The purpose of this funding is to build the capacity of ADAPs through tools and technical assistance to maximize the impact of ADAPs in improving the health outcomes of people with HIV in a changing health care environment.",
    "url": "https://www.grants.gov/search-results-detail/363414",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363580",
@@ -934,16 +934,16 @@
    "focus_area": "Telehealth & Rural",
    "fit_score": 43,
    "close_date": "2027-03-16",
-   "days_left": 105,
+   "days_left": 104,
    "award_ceiling": 500000,
    "total_funding": 9000000,
    "posted_date": "2026-08-13",
    "keywords": "rural health",
    "summary": "The Rural Health Network Development program supports integrated health care networks that address health care needs of targeted rural communities. Applicants may choose between two funding tracts. The Network Advancement Tract supports networks comprised of independent rural hospitals and clinics in integrated network collaboration. It bridges support to offset small scale structural barriers tha",
    "url": "https://www.grants.gov/search-results-detail/363580",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363166",
@@ -955,16 +955,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 43,
    "close_date": "2027-03-16",
-   "days_left": 105,
+   "days_left": 104,
    "award_ceiling": 150000,
    "total_funding": 9000000,
    "posted_date": "2026-07-13",
    "keywords": "hiv",
    "summary": "The purpose of the program is to strengthen the capacity of community-based organizations to improve health outcomes and reduce HIV transmission, especially for people not yet in regular HIV care. The activities fall under two categories: HIV Care Innovation and Infrastructure Development.",
    "url": "https://www.grants.gov/search-results-detail/363166",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363407",
@@ -976,16 +976,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 43,
    "close_date": "2027-03-17",
-   "days_left": 106,
+   "days_left": 105,
    "award_ceiling": 230000,
    "total_funding": 8050000,
    "posted_date": "2026-07-31",
    "keywords": "maternal",
    "summary": "The purpose of the AIM Capacity program is to strengthen state, jurisdiction, and Tribal capacity to implement, expand, and sustain AIM PSBs and associated resources across the United States. AIM PSBs promote evidence-informed maternal safety practices to improve the quality and safety of maternity care and reduce preventable maternal mortality and severe maternal morbidity.",
    "url": "https://www.grants.gov/search-results-detail/363407",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363509",
@@ -997,16 +997,16 @@
    "focus_area": "Telehealth & Rural",
    "fit_score": 43,
    "close_date": "2027-03-20",
-   "days_left": 109,
+   "days_left": 108,
    "award_ceiling": 650000,
    "total_funding": 650000,
    "posted_date": "2026-08-07",
    "keywords": "rural health",
    "summary": "The purpose of the Rural Health Value (RHV) Program is to fund one recipient to provide analysis and technical assistance (TA) for rural stakeholders to help them understand and engage in the value-based care landscape in the context of rural health care. The goal of this funding opportunity is to support the ability of rural providers to participate and succeed in current and emerging payment and",
    "url": "https://www.grants.gov/search-results-detail/363509",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363147",
@@ -1018,16 +1018,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 42,
    "close_date": "2027-02-01",
-   "days_left": 62,
+   "days_left": 61,
    "award_ceiling": 400000,
    "total_funding": 4800000,
    "posted_date": "2026-07-10",
    "keywords": "children, youth",
    "summary": "The Centers for Disease Control and Prevention's (CDC) National Center for Injury Prevention and Control (NCIPC) is soliciting investigator-initiated gold standard research proposals to rigorously evaluate programs and policies for their impact on primary prevention of child sexual abuse (CSA) or problematic sexual behavior (PSB) among youth. For the purposes of this NOFO: CSA is defined as sexual",
    "url": "https://www.grants.gov/search-results-detail/363147",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "NBA-FDN",
@@ -1048,7 +1048,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "SUNS-MERCURY",
@@ -1069,7 +1069,7 @@
    "verified": "2026-12-01",
    "days_left": null,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363813",
@@ -1088,30 +1088,9 @@
    "keywords": "opioid, overdose",
    "summary": "The purpose of the program is to establish and implement practices which will help your organization develop alternatives to pharmacological opioid interventions, reduce the potential harmful consequences of opioid use for pain care in hospitals and emergency departments, thereby promoting safer pain treatment and reducing the risk of future opioid misuse and possible opioid overdose.",
    "url": "https://www.grants.gov/search-results-detail/363813",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
-  },
-  {
-   "id": "GG-363059",
-   "source_type": "Federal (Grants.gov)",
-   "funder": "Centers for Disease Control and Prevention - ERA",
-   "number": "RFA-CE-27-019",
-   "title": "New Investigator Grants to Conduct Research to Prevent Interpersonal Violence and Suicide Among Children and Adolescents (K01)",
-   "status": "Forecasted",
-   "focus_area": "Youth & Families",
-   "fit_score": 38,
-   "close_date": "2026-12-01",
-   "days_left": 0,
-   "award_ceiling": 150000,
-   "total_funding": 3600000,
-   "posted_date": "2026-07-02",
-   "keywords": "adolescent, children, suicide, youth",
-   "summary": "This Centers for Disease Control and Prevention (CDC), National Center for Injury Prevention and Control (NCIPC) Mentored Research Scientist Development Award (K01) supports an intensive, supervised (mentored) career development experience in violence and suicide prevention research leading to research independence. NCIPC supports K01 grants to help ensure the availability of an adequate number of",
-   "url": "https://www.grants.gov/search-results-detail/363059",
-   "verified": "2026-12-01",
-   "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-364120",
@@ -1123,16 +1102,16 @@
    "focus_area": "Community Health & Equity",
    "fit_score": 38,
    "close_date": "2027-04-30",
-   "days_left": 150,
+   "days_left": 149,
    "award_ceiling": 439520,
    "total_funding": 2197600,
    "posted_date": "2026-10-19",
    "keywords": "chronic disease, nutrition",
    "summary": "The purpose of this Notice of Funding Opportunity is to support innovative, community-based nutrition and healthy aging models that improve the health, well-being, and quality of life of participants in the Older Americans Act (OAA) Senior Nutrition Program. Projects are expected to develop, implement, and evaluate promising approaches that strengthen nutrition services through community partnersh",
    "url": "https://www.grants.gov/search-results-detail/364120",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363413",
@@ -1144,16 +1123,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 37,
    "close_date": "2026-12-19",
-   "days_left": 18,
+   "days_left": 17,
    "award_ceiling": 96750,
    "total_funding": 5708250,
    "posted_date": "2026-07-31",
    "keywords": "children, youth",
    "summary": "The purpose of this program is to provide information, education, technical assistance, and peer support to families of children and youth with special health care needs (CYSHCN) and the professionals who serve them so that CYSHCN and their families can better navigate complex systems to receive needed services and improve their health and well-being.",
    "url": "https://www.grants.gov/search-results-detail/363413",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-364055",
@@ -1165,16 +1144,16 @@
    "focus_area": "Community Health & Equity",
    "fit_score": 36,
    "close_date": "2027-04-30",
-   "days_left": 150,
+   "days_left": 149,
    "award_ceiling": null,
    "total_funding": 15000000,
    "posted_date": "2026-10-09",
    "keywords": "chronic disease",
    "summary": "This NOFO will support organizations to strengthen national chronic disease education and awareness for chronic diseases that are not supported through disease-specific CDC funding by implementing activities that enhance surveillance, address priority evidence gaps, develop and disseminate evidence-based educational resources, strengthen strategic partnerships, and promote the adoption of evidence",
    "url": "https://www.grants.gov/search-results-detail/364055",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363323",
@@ -1186,16 +1165,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 36,
    "close_date": "2027-05-21",
-   "days_left": 171,
+   "days_left": 170,
    "award_ceiling": null,
    "total_funding": 75000000,
    "posted_date": "2026-07-27",
    "keywords": "hiv",
    "summary": "The purpose of this notice of funding opportunity (NOFO) is to optimize the recipient's existing web-based ordering portal and distribution program to provide at least 1.5 million HIV and other STI self-tests to communities with a high burden of HIV. The use of the program's HIV and other STI self-tests and of resources for treatment and preventive services will increase awareness of HIV and other",
    "url": "https://www.grants.gov/search-results-detail/363323",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363142",
@@ -1207,16 +1186,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 36,
    "close_date": "2027-06-01",
-   "days_left": 182,
+   "days_left": 181,
    "award_ceiling": null,
    "total_funding": 5500000,
    "posted_date": "2026-07-09",
    "keywords": "hepatitis",
    "summary": "In alignment with CDC's viral hepatitis strategic goals and current epidemiology, this Notice of Funding Opportunity (NOFO) will address the need for increasing awareness of viral hepatitis prevention, testing, and treatment options among populations disproportionately affected by hepatitis B and/or hepatitis C virus infections. The priority populations' needs will also be addressed by increasing ",
    "url": "https://www.grants.gov/search-results-detail/363142",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "MC-CDBG-PY27",
@@ -1235,9 +1214,9 @@
    "summary": "About $1.75M for capital projects such as public facilities and community centers, submitted through the Neighborly portal by 5 p.m. Dec 8, 2026; public services are not funded in this round. Projects must be in the Urban County (El Mirage, Fountain Hills, Gila Bend, Guadalupe, Litchfield Park, Tolleson, Wickenburg, Youngtown, Cave Creek or unincorporated areas), not Phoenix. Only relevant if Adelante has a facility project in one of those communities.",
    "url": "https://www.maricopa.gov/DocumentCenter/View/124209/NOFA-CDBG-Application-Information-Packet-PY27-28---Amended-10262026",
    "verified": "2026-12-01",
-   "days_left": 7,
+   "days_left": 6,
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-361754",
@@ -1249,16 +1228,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 34,
    "close_date": "2027-01-11",
-   "days_left": 41,
+   "days_left": 40,
    "award_ceiling": 22000000,
    "total_funding": 257000000,
    "posted_date": "2026-04-03",
    "keywords": "adolescent, chronic disease, hiv, sexually transmitted",
    "summary": "The Office of Population Affairs (OPA) announces the anticipated availability of funds for Fiscal Year (FY) 2027 grants under the authority of Title X of the Public Health Service Act, Section 1001 (42 U.S.C. \u00a7300).This notice solicits applications for projects to provide Title X services throughout the 50 United States, District of Columbia, Guam, the Commonwealth of Puerto Rico, the Northern Mar",
    "url": "https://www.grants.gov/search-results-detail/361754",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363113",
@@ -1270,16 +1249,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 33,
    "close_date": "2027-02-03",
-   "days_left": 64,
+   "days_left": 63,
    "award_ceiling": 28000000,
    "total_funding": 371000000,
    "posted_date": "2026-07-08",
    "keywords": "children",
    "summary": "The Children\u2019s Hospitals Graduate Medical Education (CHGME) Payment Program funds freestanding, children's hospitals. The money helps their graduate medical education (GME) programs train resident physicians and dentists.",
    "url": "https://www.grants.gov/search-results-detail/363113",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363845",
@@ -1291,16 +1270,16 @@
    "focus_area": "Youth & Families",
    "fit_score": 32,
    "close_date": "2027-03-17",
-   "days_left": 106,
+   "days_left": 105,
    "award_ceiling": 500000,
    "total_funding": 12000000,
    "posted_date": "2026-09-10",
    "keywords": "children",
    "summary": "HVRP is an employment-focused, competitive federal grant program intended to enable veterans experiencing or at risk of homelessness to reach their full employment potential and obtain high-quality career outcomes. HVRP is aligned with the priorities set forth by the President's Executive Orders to deliver comprehensive employment services to eligible veterans to assist these veterans in transitio",
    "url": "https://www.grants.gov/search-results-detail/363845",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363962",
@@ -1312,16 +1291,16 @@
    "focus_area": "Community Health & Equity",
    "fit_score": 32,
    "close_date": "2027-05-03",
-   "days_left": 153,
+   "days_left": 152,
    "award_ceiling": 250000,
    "total_funding": 1750000,
    "posted_date": "2026-09-25",
    "keywords": "community health worker",
    "summary": "ACL plans to award cooperative agreements to develop and expand dementia-capable community health worker (CHW) programs within the National Aging Network. Projects will integrate CHWs into community-based aging services to improve dementia screening and referral, deliver dementia-specific evidence-based or evidence-informed interventions, reduce barriers to care, and improve access to supportive s",
    "url": "https://www.grants.gov/search-results-detail/363962",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363807",
@@ -1340,9 +1319,9 @@
    "keywords": "substance use",
    "summary": "The purpose of this program is to provide comprehensive services for pregnant and postpartum women with substance use disorders across the continuum of residential settings that support treatment and sustain recovery.",
    "url": "https://www.grants.gov/search-results-detail/363807",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363360",
@@ -1354,16 +1333,16 @@
    "focus_area": "Primary Care & Health Centers",
    "fit_score": 30,
    "close_date": "2027-03-22",
-   "days_left": 111,
+   "days_left": 110,
    "award_ceiling": 725000,
    "total_funding": 10000000,
    "posted_date": "2026-07-28",
    "keywords": "diabetes, federally qualified, fqhc, health center, primary care",
    "summary": "Diabetes causes illness and death in the United States. It leads to high health care costs. People who use Federally Qualified Health Centers (FQHCs) and other safety-net clinics face greater risks. Many community-clinical linkage (CCL) strategies show benefits when used alone. We know less about how several strategies can be combined and coordinated. Using multiple strategies together may improve",
    "url": "https://www.grants.gov/search-results-detail/363360",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363353",
@@ -1375,16 +1354,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 30,
    "close_date": "2027-03-31",
-   "days_left": 120,
+   "days_left": 119,
    "award_ceiling": 125000,
    "total_funding": 31250000,
    "posted_date": "2026-07-28",
    "keywords": "substance use, youth",
    "summary": "The Drug-Free Communities (DFC) Support Program was created by the Drug-Free Communities Act of 1997 (Public Law 105-20). The Executive Office of the President, Office of National Drug Control Policy (ONDCP), and the Department of Health and Human Services (HHS), Centers for Disease Control and Prevention (CDC), National Center for Injury Prevention and Control (NCIPC) are accepting applications f",
    "url": "https://www.grants.gov/search-results-detail/363353",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363354",
@@ -1396,16 +1375,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 30,
    "close_date": "2027-03-31",
-   "days_left": 120,
+   "days_left": 119,
    "award_ceiling": 125000,
    "total_funding": 31250000,
    "posted_date": "2026-07-28",
    "keywords": "substance use, youth",
    "summary": "The Drug-Free Communities (DFC) Support Program was created by the Drug-Free Communities Act of 1997 (Public Law 105-20). The Executive Office of the President, Office of National Drug Control Policy (ONDCP), and the Department of Health and Human Services (HHS), Centers for Disease Control and Prevention (CDC), National Center for Injury Prevention and Control (NCIPC) are accepting applications f",
    "url": "https://www.grants.gov/search-results-detail/363354",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363782",
@@ -1417,16 +1396,16 @@
    "focus_area": "Behavioral Health & SUD",
    "fit_score": 30,
    "close_date": "2027-04-06",
-   "days_left": 126,
+   "days_left": 125,
    "award_ceiling": null,
    "total_funding": 75000000,
    "posted_date": "2026-09-01",
    "keywords": "overdose, suicide",
    "summary": "Injury, including violence, overdose, and suicide, is the leading cause of morbidity and mortality from birth to 44 years of age. The purpose of this notice of funding opportunity (NOFO) is to strengthen implementation, amplify messaging, and broaden reach in addressing injury, violence, overdose, and suicide prevention across populations nationwide, including those in tribal communities. Funding ",
    "url": "https://www.grants.gov/search-results-detail/363782",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "GG-363310",
@@ -1438,16 +1417,16 @@
    "focus_area": "HIV & Infectious Disease",
    "fit_score": 30,
    "close_date": "2027-05-24",
-   "days_left": 174,
+   "days_left": 173,
    "award_ceiling": null,
    "total_funding": 82500000,
    "posted_date": "2026-07-24",
    "keywords": "hepatitis, hiv",
    "summary": "This NOFO aims to strengthen services to prevent the infectious disease consequences of drug use in high impact settings serving people who use drugs (PWUD) through two components. Component 1 will improve service data by conducting a biennial survey of high-impact settings that serve PWUD to document capacity, needs, access, and service gaps. It will also improve timely local data on infectious d",
    "url": "https://www.grants.gov/search-results-detail/363310",
-   "verified": "2026-12-01",
+   "verified": "2026-12-02",
    "first_seen": "2026-12-01",
-   "is_new": true
+   "is_new": false
   }
  ],
  "meta": [
@@ -1467,11 +1446,11 @@
   },
   {
    "label": "Scanned",
-   "value": "2026-12-01 12:16 UTC"
+   "value": "2026-12-02 12:21 UTC"
   },
   {
    "label": "Grants.gov opportunities checked",
-   "value": "234"
+   "value": "233"
   }
  ]
 }
