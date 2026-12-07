@@ -2,7 +2,9 @@ name: Unlikely engine
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # Four tries an hour, all clear of the busy top of the hour,
+    # so at least one usually gets through. Missed time is caught up.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
