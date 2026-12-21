@@ -4,284 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Vecino | HFZ field notebook</title>
-<meta name="description" content="Everything Vecino, the daily Health Futures Zone research agent, has found.">
+<title>Vecino: what's happening in the Health Futures Zone</title>
+<meta name="description" content="Events, programs and partners across South Phoenix, Central City South and Central Phoenix, checked every morning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6efe3; --paper2:#efe5d3; --ink:#2a1f1a; --muted:#7a6a5e; --line:#ddd0bb;
-    --adobe:#b5532f; --sage:#56705f;
-    --health:#c2453b; --education:#2f6aa3; --environment:#3f7a4a; --community:#d07a1e;
+    --paper:#f4f5f2; --ink:#000; --grey:#5b5d59; --rule:#c9cbc5;
+    --health:#e8423f; --education:#0078bf; --environment:#00a95c; --community:#ffc20e;
+    --cond:"Archivo",Arial Narrow,sans-serif; --serif:"Newsreader",Georgia,serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  .serif{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif}
-  a{color:inherit}
-  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration-thickness:1px;text-underline-offset:2px}
+  :focus-visible{outline:3px solid var(--education);outline-offset:2px}
+  .page{max-width:1080px;margin:0 auto;padding:0 20px}
 
-  /* header */
-  header{background:var(--adobe);color:#fff6ea;position:relative;overflow:hidden}
-  header .wrap{padding-top:34px;padding-bottom:84px;position:relative;z-index:1}
-  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-  h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.6rem,11vw,4.6rem);line-height:1;margin:10px 0 6px;letter-spacing:-.02em}
-  h1 em{font-style:italic;opacity:.8;font-size:.45em;letter-spacing:0;display:block;margin-top:8px}
-  .lede{max-width:560px;font-size:1rem;opacity:.95}
-  .sky{position:absolute;inset:auto 0 0 0;height:90px;z-index:0}
-  .sun{position:absolute;right:6%;top:60px;width:110px;height:110px;border-radius:50%;background:#f2b45a;opacity:.55}
+  /* masthead */
+  .mast{padding:22px 0 0}
+  .mast-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--cond);font-stretch:85%;font-size:.86rem;border-bottom:1px solid var(--ink);padding-bottom:6px}
+  .mast h1{font-family:var(--cond);font-stretch:62%;font-weight:900;font-size:clamp(5.2rem,27vw,22rem);line-height:.78;letter-spacing:-.025em;margin:14px 0 0}
+  .ink{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;border-top:3px solid var(--ink)}
+  .ink button{all:unset;cursor:pointer;display:block;padding:9px 10px 10px;font-family:var(--cond);font-stretch:75%;font-weight:700;font-size:1rem;line-height:1.1;color:#000;background:var(--k);position:relative}
+  .ink button small{display:block;font-weight:400;font-size:.78rem;opacity:.85}
+  .ink[data-any="1"] button[aria-pressed="false"]{background:transparent;box-shadow:inset 0 -6px 0 var(--k)}
+  .ink button:focus-visible{outline:3px solid #000;outline-offset:-3px}
+  .deck{display:grid;gap:14px;padding:16px 0 18px;border-bottom:1px solid var(--ink)}
+  @media(min-width:760px){.deck{grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}}
+  .deck p{font-size:1.15rem;max-width:34em}
+  .deck nav{font-family:var(--cond);font-stretch:80%;font-size:1rem;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .deck nav a{text-decoration:none;border-bottom:1px solid var(--ink)}
 
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-56px;position:relative;z-index:2}
-  @media(min-width:680px){.stats{grid-template-columns:repeat(4,1fr)}}
-  .stat{background:#fffaf2;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(80,40,10,.07)}
-  .stat b{display:block;font-family:Georgia,serif;font-size:2rem;font-weight:normal;line-height:1.1}
-  .stat span{font-size:.78rem;color:var(--muted)}
-  .updated{font-size:.78rem;color:var(--muted);margin:12px 2px 0}
+  /* section heads */
+  h2{font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:clamp(2.4rem,8vw,3.6rem);line-height:.95}
+  .head{border-bottom:3px solid var(--ink);padding:42px 0 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px 14px;flex-wrap:wrap}
+  .head p{font-size:.95rem;color:var(--grey);max-width:30em}
 
-  nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin-top:22px}
-  nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-  nav.tabs button{flex:0 0 auto;border:0;background:none;font:inherit;font-size:.92rem;padding:13px 12px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
-  nav.tabs button.on{color:var(--ink);border-bottom-color:var(--adobe);font-weight:600}
+  /* this week */
+  .week{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-left:1px solid var(--rule)}
+  .week a{display:block;text-decoration:none;padding:14px 16px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .week a:hover h3{text-decoration:underline}
+  .week .when{font-family:var(--cond);font-stretch:70%;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+  .week h3{font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.25;margin-top:4px}
+  .week .t{font-size:.88rem;color:var(--grey);margin-top:3px}
+  .sw{display:inline-block;width:12px;height:12px;background:var(--k);flex:0 0 12px}
 
-  section{display:none;padding:22px 0 60px}
-  section.on{display:block}
-  h2{font-family:Georgia,serif;font-weight:normal;font-size:1.6rem;margin-bottom:4px}
-  .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .filters input,.filters select{font:inherit;font-size:.95rem;background:#fff;border:1px solid var(--ink);border-radius:0;padding:8px 10px;color:var(--ink)}
+  .filters input{flex:1 1 220px}
+  .seg{display:flex;border:1px solid var(--ink)}
+  .seg button{font-family:var(--cond);font-stretch:80%;font-size:.95rem;font-weight:600;border:0;background:#fff;padding:8px 12px;cursor:pointer;color:var(--ink)}
+  .seg button+button{border-left:1px solid var(--ink)}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .tally{font-size:.9rem;color:var(--grey);padding:10px 0 0}
+  .tally button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
 
-  /* run log timeline */
-  .runs{list-style:none;border-left:2px dashed var(--line);margin-left:8px}
-  .run{position:relative;padding:0 0 22px 22px}
-  .run:before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--adobe)}
-  .run h3{font-size:1rem;font-weight:600}
-  .run .counts{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}
-  .chip{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);white-space:nowrap}
-  .run p{font-size:.92rem;color:#4b3e35}
-  .bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin:6px 0 26px;padding:10px 12px 0;background:#fffaf2;border:1px solid var(--line);border-radius:14px}
-  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
-  .bar .stack{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
-  .bar .e{background:var(--adobe)} .bar .i{background:var(--sage)}
-  .bar small{font-size:.68rem;color:var(--muted);padding-bottom:6px}
-  .legend{font-size:.75rem;color:var(--muted);margin:-18px 0 22px;display:flex;gap:14px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  /* listings */
+  .day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px;border-bottom:1px solid var(--ink);padding:18px 0}
+  @media(min-width:760px){.day{grid-template-columns:120px minmax(0,1fr)}}
+  .dnum{font-family:var(--cond);font-stretch:62%;font-weight:900;font-size:3.6rem;line-height:.8;position:sticky;top:12px;align-self:start}
+  @media(min-width:760px){.dnum{font-size:5rem}}
+  .dnum small{display:block;font-weight:600;font-size:.95rem;line-height:1.1;margin-top:6px}
+  .dnum.rec{font-size:1.5rem;line-height:1;font-weight:800}
+  .item{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+  .item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .item h3{font-family:var(--cond);font-stretch:85%;font-weight:700;font-size:1.25rem;line-height:1.15;display:flex;gap:9px;align-items:baseline}
+  .item h3 .sw{transform:translateY(1px)}
+  .item h3 a{text-decoration:none}
+  .item h3 a:hover{text-decoration:underline}
+  .item .line{font-size:.98rem;margin-top:3px}
+  .item .line i{color:var(--grey)}
+  .item .note{font-size:.9rem;color:var(--grey);margin-top:4px;max-width:44em}
+  .flag{font-family:var(--cond);font-stretch:85%;font-weight:700;font-size:.82rem;padding:0 5px;background:#fff36b;white-space:nowrap}
+  .flag.x{background:#000;color:var(--paper)}
+  .past{opacity:.45}
+  .empty{padding:24px 0;font-style:italic;color:var(--grey)}
 
-  /* controls */
-  .controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .controls input,.controls select{font:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf2;color:var(--ink)}
-  .controls input{flex:1 1 220px}
-  .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffaf2}
-  .seg button{border:0;background:none;font:inherit;font-size:.85rem;padding:8px 12px;cursor:pointer;color:var(--muted)}
-  .seg button.on{background:var(--ink);color:var(--paper)}
-  .count{font-size:.8rem;color:var(--muted);margin-bottom:10px}
+  /* around the zone */
+  .zone{display:grid;gap:0 32px}
+  @media(min-width:760px){.zone{grid-template-columns:1fr 1fr}}
+  .ini{border-top:5px solid var(--k);padding:12px 0 22px;overflow-wrap:anywhere}
+  .ini h3{font-family:var(--cond);font-stretch:85%;font-weight:700;font-size:1.3rem;line-height:1.15}
+  .ini h3 a{text-decoration:none}
+  .ini h3 a:hover{text-decoration:underline}
+  .ini .by{font-size:.9rem;color:var(--grey);margin:2px 0 8px}
+  .ini p{font-size:.98rem}
+  .ini .why{margin-top:8px;font-style:italic}
+  .ini .why b{font-style:normal;font-family:var(--cond);font-stretch:85%;font-weight:700}
 
-  /* cards */
-  .list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-  .card{min-width:0;overflow-wrap:anywhere;background:#fffaf2;border:1px solid var(--line);border-left:5px solid var(--c,#999);border-radius:12px;padding:14px 16px}
-  .card .top{display:flex;gap:12px;align-items:flex-start}
-  .card .top>div:last-child{flex:1;min-width:0}
-  .date{flex:0 0 54px;text-align:center;border-radius:10px;background:var(--paper2);padding:6px 0;line-height:1.1}
-  .date .m{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .date .d{font-family:Georgia,serif;font-size:1.5rem}
-  .date .w{font-size:.62rem;color:var(--muted)}
-  .date.rec{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 2px}
-  .card h3{font-size:1rem;line-height:1.3}
-  .card h3 a{text-decoration:none}
-  .card h3 a:hover{text-decoration:underline}
-  .org{font-size:.84rem;color:var(--muted)}
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .pill{font-size:.7rem;font-weight:600;color:#fff;background:var(--c);padding:2px 9px;border-radius:999px}
-  .st-verify{background:#fbe8c6;border-color:#e8c27a}
-  .st-canceled{background:#f3d2cc;border-color:#d99a8f;text-decoration:line-through}
-  .details{margin-top:8px;font-size:.86rem;color:#4b3e35;display:grid;gap:3px}
-  .details b{font-weight:600;color:var(--ink)}
-  .angle{margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef2ea;font-size:.86rem;border:1px solid #d4ddd0}
-  .angle b{color:var(--sage)}
-  .soon{background:var(--ink);color:#fff6ea;border-radius:14px;padding:14px 16px;margin-bottom:18px}
-  .soon h3{font-family:Georgia,serif;font-weight:normal;font-size:1.15rem;margin-bottom:6px}
-  .soon ul{list-style:none;display:grid;gap:6px}
-  .soon li{font-size:.9rem;display:flex;gap:10px}
-  .soon li span{flex:0 0 72px;opacity:.7;font-size:.8rem;padding-top:2px}
-  .soon a{text-decoration:none}
-  .soon a:hover{text-decoration:underline}
-  .empty{color:var(--muted);font-style:italic;padding:20px 0}
+  /* notebook */
+  .runs{width:100%;border-collapse:collapse;margin-top:6px}
+  .runs th{font-family:var(--cond);font-stretch:80%;font-weight:600;font-size:.9rem;text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);color:var(--grey)}
+  .runs td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:.98rem}
+  .runs td.n{font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:2rem;line-height:1;width:72px}
+  .runs td.d{font-family:var(--cond);font-stretch:80%;font-weight:700;white-space:nowrap;width:110px}
+  .runs .lbl{display:none}
+  .runs button{font:inherit;font-size:.9rem;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px;color:var(--ink);text-align:left}
+  @media(max-width:620px){
+    .runs thead{display:none}
+    .runs tr{display:grid;grid-template-columns:auto auto 1fr;gap:0 18px;border-bottom:1px solid var(--rule);padding:14px 0}
+    .runs td{border:0;padding:0;width:auto}
+    .runs td.d{grid-column:1/-1;margin-bottom:6px}
+    .runs td.note{grid-column:1/-1;margin-top:8px}
+    .runs .lbl{display:block;font-family:var(--cond);font-stretch:80%;font-size:.8rem;font-weight:500;color:var(--grey);margin-top:2px}
+  }
 
-  table.src{width:100%;border-collapse:collapse;font-size:.88rem;background:#fffaf2;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .src th,.src td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  .src th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper2)}
-  .src td a{word-break:break-word}
-  @media(max-width:600px){.src thead{display:none}.src tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.src td{display:block;border:0;padding:3px 12px}.src td:first-child{font-weight:600}}
+  /* sources */
+  .src{columns:1;column-gap:32px;padding-top:14px}
+  @media(min-width:760px){.src{columns:2}}
+  .src li{list-style:none;break-inside:avoid;padding:0 0 12px;font-size:.95rem}
+  .src li b{font-family:var(--cond);font-stretch:85%;font-weight:700;font-size:1.02rem}
+  .src li span{color:var(--grey)}
 
-  footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:.8rem;color:var(--muted)}
-  footer a{color:var(--muted)}
+  footer{border-top:3px solid var(--ink);margin-top:48px;padding:14px 0 48px;font-size:.9rem;color:var(--grey);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
+<div class="page">
 
-<header>
-  <div class="sun"></div>
-  <svg class="sky" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 90 L0 58 L80 40 L140 52 L230 18 L300 44 L360 30 L470 62 L560 26 L640 48 L720 20 L800 50 L880 36 L1000 56 L1000 90 Z" fill="#8f3c20" opacity=".55"/>
-    <path d="M0 90 L0 72 L120 60 L200 74 L320 56 L440 78 L560 60 L700 80 L820 64 L1000 76 L1000 90 Z" fill="#f6efe3"/>
-  </svg>
-  <div class="wrap">
-    <div class="eyebrow">Health Futures Zone &middot; daily research agent</div>
-    <h1>Vecino<em>your neighbor who reads every calendar so you don't have to</em></h1>
-    <p class="lede">Every morning at 5:43 AM, Vecino scans South Phoenix, Central City South and Central Phoenix out to 43rd Ave for events, programs and partners that fit the four HFZ pillars. This is everything he has found.</p>
+<header class="mast">
+  <div class="mast-top"><span>Health Futures Zone, South Phoenix</span><span id="issue"></span></div>
+  <h1>Vecino</h1>
+  <div class="ink" id="ink" role="group" aria-label="Filter by pillar"></div>
+  <div class="deck">
+    <p>What's happening in South Phoenix, Central City South and Central Phoenix out to 43rd Avenue. Vecino checks city, county, library, school and nonprofit calendars every morning at 5:43 and writes down what fits the zone.</p>
+    <nav aria-label="Sections"><a href="#week">This week</a><a href="#listings">Listings</a><a href="#zone">Around the zone</a><a href="#notebook">Notebook</a><a href="#sources">Where he looks</a></nav>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="stats" id="stats"></div>
-  <p class="updated" id="updated"></p>
-</div>
-
-<nav class="tabs">
-  <div class="wrap" id="tabs">
-    <button data-t="log" class="on">Daily log</button>
-    <button data-t="cal">Calendar</button>
-    <button data-t="ini">Initiatives</button>
-    <button data-t="src">Watchlist</button>
-  </div>
-</nav>
-
-<main class="wrap">
-  <section id="log" class="on">
-    <h2 class="serif">What Vecino did, day by day</h2>
-    <p class="sub">One entry per run, newest first.</p>
-    <div class="bars" id="bars"></div>
-    <div class="legend"><span><i style="background:var(--adobe)"></i>New events</span><span><i style="background:var(--sage)"></i>New initiatives</span></div>
-    <ol class="runs" id="runs"></ol>
+<main>
+  <section id="week">
+    <div class="head"><h2>This week</h2><p id="weekline"></p></div>
+    <div class="week" id="weekgrid"></div>
   </section>
 
-  <section id="cal">
-    <h2 class="serif">Community calendar</h2>
-    <p class="sub">Job fairs, health and resource fairs, open houses, library and park programs, planning meetings.</p>
-    <div class="soon" id="soon"></div>
-    <div class="controls">
-      <input id="calq" type="search" placeholder="Search events, orgs, venues">
-      <select id="calp"><option value="">All pillars</option></select>
-      <select id="cala"><option value="">All areas</option></select>
-      <div class="seg" id="calw">
-        <button data-w="up" class="on">Upcoming</button><button data-w="rec">Recurring</button><button data-w="all">All</button>
+  <section id="listings">
+    <div class="head"><h2>Listings</h2><p>Tap a pillar in the color strip up top to narrow the whole page.</p></div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search events, places, organizations" aria-label="Search listings">
+      <select id="area" aria-label="Area"><option value="">Every area</option></select>
+      <div class="seg" role="group" aria-label="Which dates">
+        <button data-w="up" aria-pressed="true">Coming up</button><button data-w="rec" aria-pressed="false">Ongoing</button><button data-w="all" aria-pressed="false">Everything</button>
       </div>
     </div>
-    <div class="count" id="calc"></div>
-    <div class="list" id="callist"></div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+    <div id="days"></div>
   </section>
 
-  <section id="ini">
-    <h2 class="serif">Initiatives and partners</h2>
-    <p class="sub">Programs, plans, grants and coalitions in the zone, with the HFZ angle for each.</p>
-    <div class="controls">
-      <input id="iniq" type="search" placeholder="Search initiatives">
-      <select id="inip"><option value="">All pillars</option></select>
-      <select id="inia"><option value="">All areas</option></select>
-    </div>
-    <div class="count" id="inic"></div>
-    <div class="list" id="inilist"></div>
+  <section id="zone">
+    <div class="head"><h2>Around the zone</h2><p>Programs, plans and funders in the area, and how each one could work with HFZ.</p></div>
+    <div class="zone" id="zonegrid"></div>
   </section>
 
-  <section id="src">
-    <h2 class="serif">Watchlist</h2>
-    <p class="sub">The sources Vecino checks on each run. He adds good new ones as he finds them.</p>
-    <table class="src"><thead><tr><th>Source</th><th>What he checks</th><th>How often</th></tr></thead><tbody id="srcbody"></tbody></table>
+  <section id="notebook">
+    <div class="head"><h2>Notebook</h2><p>One line per morning run.</p></div>
+    <table class="runs"><thead><tr><th>Morning</th><th>Events</th><th>Programs</th><th>What he noted</th></tr></thead><tbody id="runs"></tbody></table>
+  </section>
+
+  <section id="sources">
+    <div class="head"><h2>Where he looks</h2><p>Vecino adds a source here when he finds a good recurring one.</p></div>
+    <ul class="src" id="srclist"></ul>
   </section>
 </main>
 
-<footer><div class="wrap">Research only: Vecino never contacts organizations, registers for events or posts anything. Rows marked Verify need a human check before you act on them. <a href="/">mountainscallgo.com</a></div></footer>
+<footer><span>Vecino only reads and writes things down. He doesn't contact organizations, sign up for events or post anything. Anything flagged Verify needs a person to check it first.</span><a href="/">mountainscallgo.com</a></footer>
+</div>
 
 <script>
-const PC={Health:"var(--health)",Education:"var(--education)",Environment:"var(--environment)",Community:"var(--community)"};
+const PILLARS=["Health","Education","Environment","Community"];
+const K={Health:"var(--health)",Education:"var(--education)",Environment:"var(--environment)",Community:"var(--community)"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isUrl=s=>/^https?:\/\//.test(s||"");
-const link=(u,t)=>isUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t;
+const lk=(u,t)=>isUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:t;
 const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-const nice=s=>{if(!isDate(s))return s;const d=pd(s);return `${WD[d.getDay()]} ${MON[d.getMonth()]} ${d.getDate()}`};
-// today in Phoenix
-const todayStr=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Phoenix"}).format(new Date());
-const today=pd(todayStr);
-const daysOut=s=>Math.round((pd(s)-today)/864e5);
+const short=s=>{const d=pd(s);return `${WD[d.getDay()].slice(0,3)} ${MON[d.getMonth()]} ${d.getDate()}`};
+const today=pd(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Phoenix"}).format(new Date()));
+const out=s=>Math.round((pd(s)-today)/864e5);
+const sw=p=>`<span class="sw" style="--k:${K[p]||"#999"}" title="${esc(p)}"></span>`;
 
+const st={pillars:new Set(),w:"up",added:null};
 let D;
-fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{document.getElementById("runs").innerHTML='<p class="empty">Could not load Vecino\'s data.</p>'});
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;boot()}).catch(()=>{document.getElementById("days").innerHTML='<p class="empty">The listings file didn\'t load. Refresh the page to try again.</p>'});
 
-function init(){
-  const cal=D.Calendar, ini=D.Initiatives, src=D.Sources, runs=D["Run Log"];
-  const up=cal.filter(e=>isDate(e.Date)&&daysOut(e.Date)>=0).length;
-  const rec=cal.filter(e=>!isDate(e.Date)).length;
-  document.getElementById("stats").innerHTML=[
-    [cal.length,`events logged &middot; ${up} upcoming, ${rec} recurring`],
-    [ini.length,"initiatives and partners"],
-    [src.length,"sources on the watchlist"],
-    [runs.length,"runs since "+nice(runs[0]?.["Run date"]||"")]
-  ].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-  if(D.updated){const u=new Date(D.updated);document.getElementById("updated").textContent="Last synced "+u.toLocaleString("en-US",{timeZone:"America/Phoenix",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" Arizona time";}
+function boot(){
+  const cal=D.Calendar,runs=D["Run Log"];
+  const last=runs[runs.length-1]?.["Run date"];
+  document.getElementById("issue").textContent=`No. ${runs.length}, ${last?short(last):""}`;
 
-  // run log
-  const max=Math.max(1,...runs.map(r=>(+r["New events"]||0)+(+r["New initiatives"]||0)));
-  document.getElementById("bars").innerHTML=runs.map(r=>{
-    const e=+r["New events"]||0,i=+r["New initiatives"]||0,h=(e+i)/max*80;
-    return `<div class="bar" title="${e} events, ${i} initiatives"><div class="stack" style="height:${h}px"><div class="e" style="flex:${e}"></div><div class="i" style="flex:${i}"></div></div><small>${esc(nice(r["Run date"]).replace(/^\w+ /,""))}</small></div>`}).join("");
+  const ink=document.getElementById("ink");
+  ink.innerHTML=PILLARS.map(p=>{
+    const n=cal.filter(e=>e.Pillar===p).length+D.Initiatives.filter(e=>e.Pillar===p).length;
+    return `<button style="--k:${K[p]}" data-p="${p}" aria-pressed="true">${p}<small>${n} listed</small></button>`}).join("");
+  ink.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const p=b.dataset.p;
+    if(st.pillars.has(p))st.pillars.delete(p);else st.pillars.add(p);
+    if(st.pillars.size===PILLARS.length)st.pillars.clear();
+    paintInk();renderAll();
+  });
+
+  const areas=[...new Set([...cal,...D.Initiatives].map(e=>e.Area).filter(Boolean))].sort();
+  document.getElementById("area").insertAdjacentHTML("beforeend",areas.map(a=>`<option>${esc(a)}</option>`).join(""));
+  document.getElementById("q").oninput=()=>{st.added=null;renderList()};
+  document.getElementById("area").onchange=()=>{st.added=null;renderAll()};
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{st.w=b.dataset.w;st.added=null;paintSeg();renderList()});
+
   document.getElementById("runs").innerHTML=[...runs].reverse().map(r=>{
-    const day=r["Run date"];
-    const added=cal.filter(e=>e.Added===day).length, addedI=ini.filter(e=>e.Added===day).length;
-    return `<li class="run"><h3>${esc(nice(day))}</h3><div class="counts"><span class="chip">${r["New events"]} new events</span><span class="chip">${r["New initiatives"]} new initiatives</span>${(added||addedI)?`<a class="chip" href="#" data-day="${esc(day)}">See what he added</a>`:""}</div><p>${esc(r.Notes)}</p></li>`}).join("");
-  document.querySelectorAll("[data-day]").forEach(a=>a.onclick=ev=>{ev.preventDefault();q.addedDay=a.dataset.day;calw="all";setSeg();show("cal");renderCal();});
+    const d=r["Run date"];
+    return `<tr><td class="d">${esc(short(d))}</td><td class="n">${esc(r["New events"])}<span class="lbl">events</span></td><td class="n">${esc(r["New initiatives"])}<span class="lbl">programs</span></td><td class="note">${esc(r.Notes)}<br><button data-d="${esc(d)}">Show what he added that morning</button></td></tr>`}).join("");
+  document.querySelectorAll("#runs button").forEach(b=>b.onclick=()=>{st.added=b.dataset.d;st.w="all";paintSeg();renderList();document.getElementById("listings").scrollIntoView()});
 
-  // filters
-  const fill=(id,vals)=>{const s=document.getElementById(id);[...new Set(vals.filter(Boolean))].sort().forEach(v=>s.insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`))};
-  fill("calp",cal.map(e=>e.Pillar));fill("cala",cal.map(e=>e.Area));
-  fill("inip",ini.map(e=>e.Pillar));fill("inia",ini.map(e=>e.Area));
-  ["calq","calp","cala"].forEach(id=>document.getElementById(id).oninput=()=>{q.addedDay=null;renderCal()});
-  ["iniq","inip","inia"].forEach(id=>document.getElementById(id).oninput=renderIni);
-  document.querySelectorAll("#calw button").forEach(b=>b.onclick=()=>{calw=b.dataset.w;q.addedDay=null;setSeg();renderCal()});
+  document.getElementById("srclist").innerHTML=D.Sources.map(s=>`<li><b>${lk(s.Link,esc(s.Source))}</b><br><span>${esc(s["What to check"])}. Checked ${esc(String(s.Check||"").toLowerCase())}.</span></li>`).join("");
+  renderAll();
+}
+function paintInk(){
+  const any=st.pillars.size>0;
+  document.getElementById("ink").dataset.any=any?"1":"0";
+  document.querySelectorAll("#ink button").forEach(b=>b.setAttribute("aria-pressed",String(!any||st.pillars.has(b.dataset.p))));
+}
+function paintSeg(){document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.w===st.w)))}
+const pOk=e=>st.pillars.size===0||st.pillars.has(e.Pillar);
+const aOk=e=>{const a=document.getElementById("area").value;return !a||e.Area===a};
+function renderAll(){renderWeek();renderList();renderZone()}
 
-  // coming up
-  const soon=cal.filter(e=>isDate(e.Date)&&daysOut(e.Date)>=0&&daysOut(e.Date)<=14).sort((a,b)=>a.Date.localeCompare(b.Date));
-  document.getElementById("soon").innerHTML=`<h3>Next 14 days</h3>`+(soon.length?`<ul>${soon.map(e=>`<li><span>${esc(nice(e.Date))}</span><div>${link(e.Link,esc(e.Event))}${e.Time?` &middot; <small>${esc(e.Time)}</small>`:""}</div></li>`).join("")}</ul>`:`<p style="opacity:.75;font-size:.9rem">Nothing dated in the next two weeks.</p>`);
+function renderWeek(){
+  const L=D.Calendar.filter(e=>isDate(e.Date)&&out(e.Date)>=0&&out(e.Date)<=7&&pOk(e)&&aOk(e)).sort((a,b)=>a.Date.localeCompare(b.Date));
+  document.getElementById("weekline").textContent=L.length?`${L.length} dated event${L.length>1?"s":""} in the next seven days.`:"";
+  document.getElementById("weekgrid").innerHTML=L.length?L.map(e=>`<a href="${isUrl(e.Link)?esc(e.Link):"#listings"}" ${isUrl(e.Link)?'target="_blank" rel="noopener"':""}><div class="when">${sw(e.Pillar)}${out(e.Date)===0?"Today":out(e.Date)===1?"Tomorrow":esc(short(e.Date))}</div><h3>${esc(e.Event)}</h3><div class="t">${esc(e.Time||"")}${e.Time&&e["Venue / Address"]?", ":""}${esc((e["Venue / Address"]||"").split(",")[0])}</div></a>`).join(""):`<p class="empty" style="padding-left:16px">Nothing dated in the next seven days. The listings below run further out.</p>`;
+}
 
-  document.getElementById("srcbody").innerHTML=src.map(s=>`<tr><td>${link(s.Link,esc(s.Source))}</td><td>${esc(s["What to check"])}</td><td>${esc(s.Check)}</td></tr>`).join("");
-  renderCal();renderIni();
+function renderList(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  let L=D.Calendar.filter(e=>pOk(e)&&aOk(e)&&(!q||Object.values(e).join(" ").toLowerCase().includes(q)));
+  if(st.added)L=L.filter(e=>e.Added===st.added);
+  else if(st.w==="up")L=L.filter(e=>isDate(e.Date)&&out(e.Date)>=0);
+  else if(st.w==="rec")L=L.filter(e=>!isDate(e.Date));
+  const groups=new Map();
+  L.sort((a,b)=>(isDate(a.Date)?a.Date:"9")<(isDate(b.Date)?b.Date:"9")?-1:1).forEach(e=>{const k=isDate(e.Date)?e.Date:"rec";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)});
+  const t=document.getElementById("tally");
+  t.innerHTML=st.added?`${L.length} listings Vecino added on ${esc(short(st.added))}. <button id="clr">Show all listings</button>`:`${L.length} listings`;
+  const c=document.getElementById("clr");if(c)c.onclick=()=>{st.added=null;st.w="up";paintSeg();renderList()};
+  document.getElementById("days").innerHTML=L.length?[...groups].map(([k,items])=>{
+    let head;
+    if(k==="rec")head=`<div class="dnum rec">Every week or month</div>`;
+    else{const d=pd(k);head=`<div class="dnum ${out(k)<0?"past":""}">${d.getDate()}<small>${WD[d.getDay()]}<br>${MONL[d.getMonth()]}</small></div>`}
+    return `<div class="day">${head}<div>${items.map(item).join("")}</div></div>`}).join(""):`<p class="empty">No listings match. Clear the search or pick another pillar.</p>`;
 }
-let calw="up";const q={addedDay:null};
-function setSeg(){document.querySelectorAll("#calw button").forEach(b=>b.classList.toggle("on",b.dataset.w===calw))}
-const has=(e,s)=>!s||Object.values(e).join(" ").toLowerCase().includes(s);
-
-function dateBox(d){
-  if(!isDate(d))return `<div class="date rec">Re&shy;cur&shy;ring</div>`;
-  const x=pd(d);return `<div class="date"><div class="m">${MON[x.getMonth()]}</div><div class="d">${x.getDate()}</div><div class="w">${WD[x.getDay()]}</div></div>`;
+function item(e){
+  const s=e.Status||"";
+  const flag=/verify/i.test(s)?` <span class="flag">${esc(s)}</span>`:/cancel/i.test(s)?` <span class="flag x">Canceled</span>`:"";
+  const bits=[e.Time,e["Venue / Address"]].filter(Boolean).map(esc).join(". ");
+  return `<article class="item ${isDate(e.Date)&&out(e.Date)<0?"past":""}">
+    <h3>${sw(e.Pillar)}<span>${lk(e.Link,esc(e.Event))}${flag}</span></h3>
+    <div class="line">${esc(e.Organization)}${e.Cost?`. <i>${esc(e.Cost)}</i>`:""}</div>
+    ${bits?`<div class="line">${bits}</div>`:""}
+    ${e.Notes?`<div class="note">${esc(e.Notes)}</div>`:""}
+  </article>`;
 }
-function renderCal(){
-  const s=document.getElementById("calq").value.trim().toLowerCase(),p=document.getElementById("calp").value,a=document.getElementById("cala").value;
-  let L=D.Calendar.filter(e=>has(e,s)&&(!p||e.Pillar===p)&&(!a||e.Area===a));
-  if(q.addedDay)L=L.filter(e=>e.Added===q.addedDay);
-  else if(calw==="up")L=L.filter(e=>isDate(e.Date)&&daysOut(e.Date)>=0);
-  else if(calw==="rec")L=L.filter(e=>!isDate(e.Date));
-  L.sort((x,y)=>(isDate(x.Date)?x.Date:"9999")+x.Event<(isDate(y.Date)?y.Date:"9999")+y.Event?-1:1);
-  document.getElementById("calc").innerHTML=q.addedDay?`${L.length} events Vecino added on ${esc(nice(q.addedDay))} &middot; <a href="#" id="clr">show all</a>`:`${L.length} events`;
-  const c=document.getElementById("clr");if(c)c.onclick=ev=>{ev.preventDefault();q.addedDay=null;calw="up";setSeg();renderCal()};
-  document.getElementById("callist").innerHTML=L.length?L.map(e=>{
-    const st=(e.Status||"");const cls=/verify/i.test(st)?"st-verify":/cancel/i.test(st)?"st-canceled":"";
-    const past=isDate(e.Date)&&daysOut(e.Date)<0;
-    return `<article class="card" style="--c:${PC[e.Pillar]||"#999"};${past?"opacity:.55":""}"><div class="top">${dateBox(e.Date)}<div style="min-width:0">
-      <h3>${link(e.Link,esc(e.Event))}</h3><div class="org">${esc(e.Organization)}</div>
-      <div class="meta"><span class="pill">${esc(e.Pillar)}</span><span class="chip">${esc(e.Area)}</span>${e.Type?`<span class="chip">${esc(e.Type)}</span>`:""}${st?`<span class="chip ${cls}">${esc(st)}</span>`:""}</div>
-      <div class="details">${e.Time?`<div><b>When</b> ${esc(e.Time)}</div>`:""}${e["Venue / Address"]?`<div><b>Where</b> ${esc(e["Venue / Address"])}</div>`:""}${e.Cost?`<div><b>Cost</b> ${esc(e.Cost)}</div>`:""}${e.Notes?`<div>${esc(e.Notes)}</div>`:""}<div style="color:var(--muted);font-size:.75rem">Found ${esc(nice(e.Added))}</div></div>
-    </div></div></article>`}).join(""):`<p class="empty">No events match.</p>`;
+function renderZone(){
+  const L=D.Initiatives.filter(e=>pOk(e)&&aOk(e)).slice().reverse();
+  document.getElementById("zonegrid").innerHTML=L.length?L.map(e=>`<article class="ini" style="--k:${K[e.Pillar]||"#999"}">
+    <h3>${lk(e.Link,esc(e.Initiative))}</h3>
+    <div class="by">${esc(e["Lead organization"])}. ${esc(e.Area)}.</div>
+    <p>${esc(e["What it is"])}</p>
+    ${e["HFZ alignment / partner angle"]?`<p class="why"><b>For HFZ:</b> ${esc(e["HFZ alignment / partner angle"])}</p>`:""}
+  </article>`).join(""):`<p class="empty">Nothing in this pillar or area yet.</p>`;
 }
-function renderIni(){
-  const s=document.getElementById("iniq").value.trim().toLowerCase(),p=document.getElementById("inip").value,a=document.getElementById("inia").value;
-  const L=D.Initiatives.filter(e=>has(e,s)&&(!p||e.Pillar===p)&&(!a||e.Area===a)).slice().reverse();
-  document.getElementById("inic").textContent=`${L.length} initiatives, newest first`;
-  document.getElementById("inilist").innerHTML=L.length?L.map(e=>`<article class="card" style="--c:${PC[e.Pillar]||"#999"}">
-    <h3>${link(e.Link,esc(e.Initiative))}</h3><div class="org">${esc(e["Lead organization"])}</div>
-    <div class="meta"><span class="pill">${esc(e.Pillar)}</span><span class="chip">${esc(e.Area)}</span><span class="chip">Found ${esc(nice(e.Added))}</span></div>
-    <div class="details"><div>${esc(e["What it is"])}</div></div>
-    ${e["HFZ alignment / partner angle"]?`<div class="angle"><b>HFZ angle.</b> ${esc(e["HFZ alignment / partner angle"])}</div>`:""}
-  </article>`).join(""):`<p class="empty">No initiatives match.</p>`;
-}
-function show(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===t));window.scrollTo({top:document.querySelector("nav.tabs").offsetTop,behavior:"smooth"})}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 </script>
 </body>
 </html>
